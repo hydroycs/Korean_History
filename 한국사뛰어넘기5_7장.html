@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>한국사 뛰어넘기 5 - 7장 눈이 번쩍 귀가 번쩍 신문물이 들어오다 퀴즈</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --primary-bg: #eff6ff;
+            --accent: #d97706;
+            --success: #16a34a;
+            --success-bg: #f0fdf4;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --text-main: #1f2937;
+            --text-sub: #4b5563;
+            --border: #e5e7eb;
+            --card-bg: #ffffff;
+            --bg-body: #f3f4f6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", "맑은 고딕", sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+
+        /* 상단 고정 진행률 바 */
+        .sticky-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 16px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .sticky-inner {
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        .progress-track {
+            flex: 1;
+            height: 10px;
+            background-color: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            border-radius: 999px;
+            transition: width 0.25s ease;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+
+        /* 헤더 카드 */
+        .header-card {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 28px 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 20px rgba(30, 58, 138, 0.15);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .header-card h1 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            word-break: keep-all;
+        }
+
+        .header-card p {
+            font-size: 0.95rem;
+            opacity: 0.92;
+            word-break: keep-all;
+        }
+
+        .info-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .info-pill {
+            background: rgba(15, 23, 42, 0.25);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* 섹션 구분 타이틀 */
+        .section-header {
+            background: #ffffff;
+            border-left: 6px solid var(--primary);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin: 28px 0 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .section-header.short-answer {
+            border-left-color: var(--accent);
+        }
+
+        .section-header h2 {
+            font-size: 1.25rem;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .section-header p {
+            font-size: 0.9rem;
+            color: var(--text-sub);
+        }
+
+        /* 문제 카드 */
+        .question-card {
+            background: var(--card-bg);
+            border: 2px solid transparent;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: border-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .question-card.unanswered-warning {
+            border-color: #f59e0b;
+            background-color: #fffbeb;
+        }
+
+        .question-card.correct {
+            border-color: var(--success);
+            background-color: var(--success-bg);
+        }
+
+        .question-card.incorrect {
+            border-color: var(--danger);
+            background-color: var(--danger-bg);
+        }
+
+        .q-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .q-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            height: 34px;
+            padding: 0 8px;
+            border-radius: 8px;
+            background: var(--primary-bg);
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.92rem;
+            flex-shrink: 0;
+        }
+
+        .short-answer-card .q-num {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .q-title {
+            font-size: 1.03rem;
+            font-weight: 700;
+            color: var(--text-main);
+            word-break: keep-all;
+            padding-top: 3px;
+        }
+
+        /* 객관식 보기 스타일 */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            background: #ffffff;
+            transition: all 0.15s ease;
+            font-size: 0.96rem;
+            word-break: keep-all;
+        }
+
+        .option-label:hover {
+            border-color: var(--primary-light);
+            background: var(--primary-bg);
+        }
+
+        .option-label input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .option-label.selected {
+            border-color: var(--primary);
+            background-color: var(--primary-bg);
+            font-weight: 600;
+        }
+
+        .option-label.correct-option {
+            border-color: var(--success);
+            background-color: #dcfce7;
+            font-weight: 700;
+            color: #14532d;
+        }
+
+        .option-label.wrong-option {
+            border-color: var(--danger);
+            background-color: #fee2e2;
+            color: #7f1d1d;
+            text-decoration: line-through;
+        }
+
+        /* 단답형 주관식 입력창 */
+        .short-input-wrap {
+            margin-top: 6px;
+        }
+
+        .short-input {
+            width: 100%;
+            padding: 13px 16px;
+            font-size: 1rem;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #ffffff;
+        }
+
+        .short-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+        }
+
+        /* 채점 피드백 박스 */
+        .feedback-box {
+            display: none;
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .feedback-status {
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .feedback-status.pass {
+            color: var(--success);
+        }
+
+        .feedback-status.fail {
+            color: var(--danger);
+        }
+
+        .short-answer-reveal {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: #fef3c7;
+            color: #92400e;
+            font-weight: 700;
+        }
+
+        /* 하단 버튼 및 결과 영역 */
+        .action-area {
+            margin-top: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px 24px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #ffffff;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.99);
+        }
+
+        .btn-reset {
+            width: 100%;
+            padding: 14px 24px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            background: #e2e8f0;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            display: none;
+        }
+
+        /* 결과 성적표 카드 */
+        .result-card {
+            display: none;
+            background: #ffffff;
+            border: 3px solid var(--primary);
+            border-radius: 16px;
+            padding: 28px 20px;
+            margin-top: 24px;
+            text-align: center;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+        }
+
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: var(--primary-bg);
+            border: 6px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+
+        .score-number {
+            font-size: 2.3rem;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1.1;
+        }
+
+        .score-unit {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            font-weight: 700;
+        }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .stat-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 8px;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            margin-bottom: 4px;
+        }
+
+        .stat-value {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        /* 모달 알림창 */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 16px;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            border-radius: 16px;
+            max-width: 420px;
+            width: 100%;
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            animation: popIn 0.2s ease-out;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.92); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-icon {
+            font-size: 2.4rem;
+            margin-bottom: 8px;
+        }
+
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--danger);
+            margin-bottom: 8px;
+        }
+
+        .modal-desc {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            margin-bottom: 18px;
+            word-break: keep-all;
+        }
+
+        .modal-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            .header-card {
+                padding: 22px 18px;
+            }
+            .header-card h1 {
+                font-size: 1.35rem;
+            }
+            .question-card {
+                padding: 16px;
+            }
+            .q-title {
+                font-size: 0.98rem;
+            }
+            .option-label {
+                padding: 11px 12px;
+                font-size: 0.92rem;
+            }
+            .result-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 상단 고정 진행 상태바 -->
+    <div class="sticky-bar">
+        <div class="sticky-inner">
+            <span class="progress-text" id="progressText">진행률: 0 / 50 (0%)</span>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 헤더 -->
+        <div class="header-card">
+            <span class="badge">한국사 뛰어넘기 5 (스푼북) · 제7장</span>
+            <h1>7. 눈이 번쩍 귀가 번쩍 신문물이 들어오다</h1>
+            <p>본문과 연표, 세계 역사와 우리(유럽의 여성 인권 운동과 여권통문), 신문 스크랩(개화기에 일어난 변화를 찾아라!) 내용을 바탕으로 구성된 50문항 종합 퀴즈입니다. 모든 문제를 다 풀어야 채점이 진행됩니다.</p>
+            <div class="info-pills">
+                <span class="info-pill">객관식 40문항 (80점)</span>
+                <span class="info-pill">단답형 주관식 10문항 (20점)</span>
+                <span class="info-pill">총 50문항 · 100점 만점 (문항당 2점)</span>
+            </div>
+        </div>
+
+        <!-- 성적 결과 카드 (채점 후 상단에 표시) -->
+        <div class="result-card" id="resultCard">
+            <div class="score-circle">
+                <span class="score-number" id="finalScore">0</span>
+                <span class="score-unit">/ 100점</span>
+            </div>
+            <h2 id="resultHeadline" style="margin-bottom: 6px; font-size: 1.35rem;">채점 완료!</h2>
+            <p id="resultSubtext" style="color: var(--text-sub); font-size: 0.95rem;"></p>
+            <div class="result-stats">
+                <div class="stat-box">
+                    <div class="stat-label">전체 맞은 문제 수</div>
+                    <div class="stat-value" id="totalCorrectStat">0 / 50</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">객관식 정답 수</div>
+                    <div class="stat-value" id="mcCorrectStat">0 / 40</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">단답형 정답 수</div>
+                    <div class="stat-value" id="saCorrectStat">0 / 10</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1부: 객관식 40문항 -->
+        <div class="section-header">
+            <h2>[1부] 객관식 40문항 (1번 ~ 40번)</h2>
+            <p>각 문제에서 가장 알맞은 보기를 하나씩 골라 주세요. (문항당 2점)</p>
+        </div>
+        <div id="mcContainer"></div>
+
+        <!-- 2부: 단답형 주관식 10문항 -->
+        <div class="section-header short-answer">
+            <h2>[2부] 단답형 주관식 10문항 (41번 ~ 50번)</h2>
+            <p>빈칸에 알맞은 정답을 직접 입력해 주세요. 채점 시 정답과 해설이 함께 표시됩니다. (문항당 2점)</p>
+        </div>
+        <div id="saContainer"></div>
+
+        <!-- 하단 제출 버튼 -->
+        <div class="action-area">
+            <button type="button" class="btn-submit" id="submitBtn" onclick="gradeQuiz()">채점하기 (50문항 완료 후 클릭)</button>
+            <button type="button" class="btn-reset" id="resetBtn" onclick="resetQuiz()">다시 풀기</button>
+        </div>
+    </div>
+
+    <!-- 미완료 문항 안내 모달 -->
+    <div class="modal-overlay" id="warningModal">
+        <div class="modal-box">
+            <div class="modal-icon">⚠️</div>
+            <div class="modal-title">문제를 모두 풀어 주세요!</div>
+            <div class="modal-desc" id="modalMessage">아직 풀지 않은 문제가 있습니다. 모든 문제를 다 풀어야 채점할 수 있습니다.</div>
+            <button type="button" class="modal-btn" onclick="closeModal()">미완료 문제로 이동하기</button>
+        </div>
+    </div>
+
+    <script>
+        // 1부: 객관식 40문제 데이터 (단답형 10문제와 중복되지 않음)
+        const mcQuestions = [
+            {
+                q: "[연표] 1866년, 1876년, 1882년에 일어난 역사적 사건이 연도 순서대로 바르게 연결된 것은 무엇인가요?",
+                options: [
+                    "병인양요 - 강화도 조약 - 임오군란",
+                    "임오군란 - 병인양요 - 강화도 조약",
+                    "강화도 조약 - 임오군란 - 병인양요",
+                    "신미양요 - 갑신정변 - 동학 농민 운동"
+                ],
+                answer: 0,
+                exp: "연표에서 1866년 병인양요, 1876년 강화도 조약, 1882년 임오군란 순서로 일어났음을 확인할 수 있습니다."
+            },
+            {
+                q: "[연표] 7장 도입부 연표에 붉은 글씨로 강조된 사건(1887년)과 1894년에 일어난 사건이 바르게 짝지어진 것은 무엇인가요?",
+                options: [
+                    "경복궁에 전기가 들어오다 - 동학 농민 운동이 일어나다",
+                    "우정총국이 세워지다 - 임오군란이 일어나다",
+                    "독립신문이 창간되다 - 단발령이 내려지다",
+                    "경인선이 개통되다 - 을사늑약이 맺어지다"
+                ],
+                answer: 0,
+                exp: "7장 연표에는 붉은 글씨로 '1887년 경복궁에 전기가 들어오다'가 강조되어 있으며, 1894년에는 동학 농민 운동이 일어났습니다."
+            },
+            {
+                q: "[연표] 1895년에 내려진 명령과 1905년에 맺어진 조약이 바르게 연결된 것은 무엇인가요?",
+                options: [
+                    "단발령 - 을사늑약",
+                    "금주령 - 강화도 조약",
+                    "방곡령 - 제물포 조약",
+                    "단발령 - 한·일 병합 조약"
+                ],
+                answer: 0,
+                exp: "1895년에 단발령이 내려졌고, 1905년에 을사늑약이 맺어졌습니다."
+            },
+            {
+                q: "[연표] 1910년, 1919년, 1932년에 있었던 역사적 사건이 연도 순서대로 바르게 나열된 것은 무엇인가요?",
+                options: [
+                    "한·일 병합 조약 - 3·1 운동 - 윤봉길 의사 의거",
+                    "3·1 운동 - 한·일 병합 조약 - 윤봉길 의사 의거",
+                    "한·일 병합 조약 - 윤봉길 의사 의거 - 3·1 운동",
+                    "윤봉길 의사 의거 - 3·1 운동 - 한·일 병합 조약"
+                ],
+                answer: 0,
+                exp: "1910년 한·일 병합 조약, 1919년 3·1 운동, 1932년 윤봉길 의사 의거 순서로 일어났습니다."
+            },
+            {
+                q: "우정총국이 생겨났다가 갑신정변 때 중단되었던 우편 제도는 언제 다시 시작되었으며, 몇 년도에 '만국 우편 연합'에 가입해 해외로도 우편물을 보낼 수 있게 되었나요?",
+                options: [
+                    "을미개혁 때 다시 시작됨 / 1900년 만국 우편 연합 가입",
+                    "임오군란 때 다시 시작됨 / 1884년 만국 우편 연합 가입",
+                    "강화도 조약 때 다시 시작됨 / 1876년 만국 우편 연합 가입",
+                    "한·일 병합 때 다시 시작됨 / 1919년 만국 우편 연합 가입"
+                ],
+                answer: 0,
+                exp: "우편 제도는 갑신정변 때 중단된 뒤 1895년 을미개혁 때 다시 시작되었고, 1900년에는 만국 우편 연합에 가입해 해외 우편도 가능해졌습니다."
+            },
+            {
+                q: "미국에 파견 갔을 때 에디슨 전기 회사를 방문했던 보빙사들의 건의로 미국의 자본과 기술을 빌려 전기가 설치되었는데, 우리나라에서 처음 전깃불이 들어온 곳은 어디였나요?",
+                options: [
+                    "경복궁의 향원정",
+                    "창덕궁의 주합루",
+                    "덕수궁의 중화전",
+                    "수원 화성의 방화수류정"
+                ],
+                answer: 0,
+                exp: "우리나라에서 처음 전깃불이 들어온 곳은 경복궁의 향원정이었습니다."
+            },
+            {
+                q: "1896년 즈음 경운궁에 전화가 놓였을 때, 순종이 을미사변으로 돌아가신 어머니 명성 황후를 기리며 매일같이 전화를 걸어 한 일은 무엇이었나요?",
+                options: [
+                    "홍릉으로 전화를 걸어 능을 지키는 능참봉이 수화기를 황후릉에 대 주면 전화기에 대고 곡을 했다.",
+                    "러시아 공사관으로 전화를 걸어 러시아 공사에게 도움을 요청했다.",
+                    "일본 통감부로 전화를 걸어 이토 히로부미를 꾸짖었다.",
+                    "미국 백악관으로 전화를 걸어 외교 사절을 보내 달라고 했다."
+                ],
+                answer: 0,
+                exp: "순종은 매일같이 명성 황후가 묻힌 홍릉으로 전화를 걸어 능참봉이 수화기를 대 주면 전화기에 대고 통곡을 했으며, 고종이 돌아가신 뒤에도 전화로 곡을 하며 삼년상을 치렀습니다."
+            },
+            {
+                q: "갑신정변 때 다친 민영익을 서양 의술로 고쳐 주어 왕실과 인연이 되어 최초의 서양식 병원을 세운 선교사와, 천연두를 예방하는 종두법을 실시한 인물이 바르게 짝지어진 것은 무엇인가요?",
+                options: [
+                    "선교사 알렌 - 지석영",
+                    "선교사 헐버트 - 주시경",
+                    "영국인 베델 - 남궁억",
+                    "미국인 콜브란 - 이인직"
+                ],
+                answer: 0,
+                exp: "갑신정변 때 선교사 알렌이 민영익을 고쳐 준 인연으로 서양식 병원이 세워졌고, 지석영은 천연두를 예방하는 종두법을 실시했습니다."
+            },
+            {
+                q: "철도가 놓이면서 사람들 사이에 “양귀는 화륜선을 타고 오고, 왜귀는 철차를 타고 온다.”라는 말이 떠돌게 된 까닭은 무엇이었나요?",
+                options: [
+                    "미국과 일본이 경인선을 만들면서 우리 국민들의 땅을 빼앗고 철도 공사에 강제로 동원하는 등 많이 착취했기 때문에",
+                    "기차 요금이 너무 싸서 사람들이 배를 타지 않게 되었기 때문에",
+                    "기차가 너무 느려서 걸어가는 것보다 시간이 오래 걸렸기 때문에",
+                    "서양과 일본 사람들이 기차를 무료로 태워 주었기 때문에"
+                ],
+                answer: 0,
+                exp: "미국과 일본이 서울과 인천을 잇는 경인선을 만들면서 땅을 빼앗고 철도 공사에 강제 동원하는 등 우리 국민들을 심하게 착취했기 때문입니다."
+            },
+            {
+                q: "우리 민족을 착취하는 철도 건설에 반감이 컸던 의병들이 벌인 행동과, 이에 맞서 일본이 공포 분위기를 만들기 위해 저지른 만행은 무엇이었나요?",
+                options: [
+                    "의병들은 철도를 파괴하기도 했으며, 일본은 철도를 파괴하다 체포된 사람들을 공개적으로 처형했다.",
+                    "의병들은 기차표를 모두 사서 불태웠으며, 일본은 기차 운행을 영구히 중단했다.",
+                    "의병들은 기차역에 학교를 세웠으며, 일본은 철도를 청나라에 팔아넘겼다.",
+                    "의병들은 전차를 타고 시위를 벌였으며, 일본은 모든 전봇대를 뽑아 버렸다."
+                ],
+                answer: 0,
+                exp: "의병들은 착취의 수단인 철도를 파괴하기도 했으며, 일본은 체포된 사람들을 철도 주변에서 공개 처형해 공포 분위기를 조성했습니다."
+            },
+            {
+                q: "고종 황제가 서대문에서 청량리 사이에 전철(전차)을 놓게 한 주된 이유는 무엇이었나요?",
+                options: [
+                    "명성 황후가 묻혀 있는 홍릉에 편안하게 다녀오기 위해서",
+                    "인천항에서 들어오는 외국 물건을 빨리 실어 나르기 위해서",
+                    "러시아 공사관으로 몰래 피신하기 위해서",
+                    "수원 화성까지 행차를 다녀오기 위해서"
+                ],
+                answer: 0,
+                exp: "서대문에서 청량리 사이에 놓인 전철은 고종 황제가 명성 황후가 묻혀 있는 홍릉에 편안하게 다녀오기 위해 설치한 것이었습니다."
+            },
+            {
+                q: "개항 이후 사회와 문화가 근대화하는 데 크게 이바지한 매체로, 1896년 미국에서 돌아온 서재필이 정부의 지원을 받아 근대에 들어 가장 처음 발행한 것은 무엇인가요?",
+                options: [
+                    "독립신문",
+                    "황성신문",
+                    "대한매일신보",
+                    "한성순보"
+                ],
+                answer: 0,
+                exp: "신문을 읽고 국민들의 근대 의식이 깨어났으며, 1896년 서재필은 정부의 지원을 받아 근대 최초의 민간 신문인 독립신문을 발행했습니다."
+            },
+            {
+                q: "1898년 황성신문을 창간한 인물과, 러·일 전쟁 후 일본이 우리의 외교권을 빼앗자 황성신문에 ‘시일야방성대곡’이라는 비장한 논설을 실은 책임자가 바르게 연결된 것은 무엇인가요?",
+                options: [
+                    "창간: 남궁억 / 논설 작성: 장지연",
+                    "창간: 서재필 / 논설 작성: 신채호",
+                    "창간: 양기탁 / 논설 작성: 박은식",
+                    "창간: 최남선 / 논설 작성: 이인직"
+                ],
+                answer: 0,
+                exp: "1898년 남궁억 선생이 황성신문을 창간했고, 황성신문의 책임자였던 장지연 선생이 '시일야방성대곡' 논설을 실어 한때 신문 발행이 정지되었습니다."
+            },
+            {
+                q: "1904년에 창간된 대한매일신보에서 항일 의식을 북돋우는 글을 자주 실었던 역사학자와, 대한매일신보가 보도했던 주요 기사 내용으로 옳은 것은 무엇인가요?",
+                options: [
+                    "신채호 선생 / 국채 보상 운동을 독려하는 기사와 의병들의 활동 소식을 전했다.",
+                    "유길준 선생 / 일본 통감부의 정책을 홍보하고 의병들을 비판하는 기사를 냈다.",
+                    "이완용 / 외교권을 일본에 넘겨주어야 한다는 기사를 실었다.",
+                    "콜브란 / 한성 전기 회사의 주식을 사라는 광고만 실었다."
+                ],
+                answer: 0,
+                exp: "대한매일신보에는 역사학자 신채호 선생이 항일 논설을 자주 실었으며, 국채 보상 운동과 의병들의 활동 소식을 적극적으로 보도했습니다."
+            },
+            {
+                q: "영국인으로서 대한매일신보를 발행하며 한국을 사랑했던 '베델'의 한국 이름과, 그가 신문 발행 외에 여론을 일으켜 일본이 빼앗아 간 것을 되찾아온 문화재는 무엇인가요?",
+                options: [
+                    "배설 / 경천사지 10층 석탑",
+                    "헐버트 / 외규장각 의궤",
+                    "알렌 / 무구정광대다라니경",
+                    "샤라쿠 / 금동 미륵보살 반가 사유상"
+                ],
+                answer: 0,
+                exp: "베델의 한국 이름은 '배설'이었으며, 그는 여론을 일으켜 일본이 빼앗아 간 '경천사지 10층 석탑'을 되찾아오는 데 큰 공을 세웠습니다."
+            },
+            {
+                q: "1883년 조선에 세워진 교육 기관인 '동문학'의 성격과 주로 가르친 내용으로 옳은 것은 무엇인가요?",
+                options: [
+                    "학교라기보다는 통역관을 길러 내는 학원에 가까웠으며, 영어와 일어 등을 가르쳤다.",
+                    "양반 유생들에게 성리학과 예법을 가르치는 서원이었다.",
+                    "무관들에게 활쏘기와 말타기를 가르치는 군사 훈련소였다.",
+                    "의관들에게 침술과 한약을 가르치는 의학 기관이었다."
+                ],
+                answer: 0,
+                exp: "1883년 세워진 동문학은 통역관을 길러 내는 학원에 가까웠으며 영어와 일어 등 외국어를 가르쳤습니다."
+            },
+            {
+                q: "1883년 함경남도 원산 사람들이 개항장에서 세를 넓혀 가는 일본 상인에 맞서려고 세운 근대 학교에서는 어떤 반을 두었으며, 산업에 필요한 어떤 실용 학문을 가르쳤나요?",
+                options: [
+                    "문예반과 무예반을 두었으며, 농업·양잠·광산·채굴 등 산업에 필요한 실용적인 학문을 가르쳤다.",
+                    "그림반과 음악반만 두었으며, 풍속화와 판소리만 가르쳤다.",
+                    "천문반과 지리반만 두었으며, 혼천의 만드는 법만 가르쳤다.",
+                    "법률반만 두었으며, 오직 일본 법률만 가르쳤다."
+                ],
+                answer: 0,
+                exp: "우리나라 근대 교육의 출발점인 이 학교는 문예반과 무예반을 두고 농업, 양잠, 광산, 채굴 등 실용적인 학문을 가르쳤습니다."
+            },
+            {
+                q: "‘한국인보다 한국인을 더 사랑했다’는 고종의 든든한 오른팔로 공립 학원 출신의 교사였던 인물과, 외국인 선교사들이 세운 우리나라 최초의 남성 사립 학교가 바르게 연결된 것은 무엇인가요?",
+                options: [
+                    "헐버트 선생 - 배재 학당",
+                    "알렌 선생 - 대성 학교",
+                    "베델 선생 - 오산 학교",
+                    "콜브란 - 순성 학교"
+                ],
+                answer: 0,
+                exp: "고종의 든든한 오른팔이었던 헐버트 선생은 공립 학원 교사 출신이었으며, 외국인 선교사들은 최초의 사립 학교인 배재 학당을 세웠습니다."
+            },
+            {
+                q: "외국인 선교사가 세운 우리나라 최초의 여성 사립 학교 교명인 '이화(梨花)'에 담긴 뜻과, 이 이름을 직접 지어 준 인물은 누구인가요?",
+                options: [
+                    "‘배꽃같이 순결하고 아름답다.’는 뜻 / 명성 황후",
+                    "‘오얏꽃처럼 왕실이 번영한다.’는 뜻 / 흥선 대원군",
+                    "‘무궁화처럼 영원히 피어난다.’는 뜻 / 고종 황제",
+                    "‘매화처럼 추위를 이겨 낸다.’는 뜻 / 순종 황제"
+                ],
+                answer: 0,
+                exp: "'이화'라는 교명은 '배꽃같이 순결하고 아름답다.'는 뜻으로, 명성 황후가 지어 준 것입니다."
+            },
+            {
+                q: "외교권을 일본에 빼앗긴 뒤 교육을 통해 민족의 힘을 기르기 위해 신민회의 '안창호'와 '이승훈'이 세운 민족 학교와 그 지역이 바르게 짝지어진 것은 무엇인가요?",
+                options: [
+                    "안창호: 평양에 대성 학교 설립 / 이승훈: 평안북도 정주에 오산 학교 설립",
+                    "안창호: 정주에 오산 학교 설립 / 이승훈: 평양에 대성 학교 설립",
+                    "안창호: 원산에 원산 학사 설립 / 이승훈: 서울에 배재 학당 설립",
+                    "안창호: 한성에 순성 학교 설립 / 이승훈: 공주에 이화 학당 설립"
+                ],
+                answer: 0,
+                exp: "안창호는 평양에 대성 학교를 세웠고, 그의 연설에 감동을 받은 이승훈은 평안북도 정주에 오산 학교를 세웠습니다."
+            },
+            {
+                q: "정부와 애국지사들이 나라를 구하고 발전시키기 위해 부지런히 세운 학교는 1910년 무렵 전국에 약 몇 개나 되었나요?",
+                options: [
+                    "5천여 개",
+                    "50여 개",
+                    "5백여 개",
+                    "5만여 개"
+                ],
+                answer: 0,
+                exp: "교육 구국 운동의 열기 속에 세워진 학교가 1910년 무렵에는 전국에 5천여 개나 되었습니다."
+            },
+            {
+                q: "이화 학당과 배화 학당 등 여러 여성 사립 학교에서 신지식을 배운 여성들이 늘어나면서 나타난 '신여성'들의 변화 모습으로 옳은 것은 무엇인가요?",
+                options: [
+                    "여성을 억압하던 장옷과 쓰개치마를 없애자는 운동이 일어났고, 쓰개치마 대신 양산을 쓰고 양장 차림으로 시내를 당당하게 걸어다녔다.",
+                    "집 밖으로 나오는 것을 더욱 부끄러워하여 얼굴을 두 겹으로 가리고 다녔다.",
+                    "학교 교육을 거부하고 다시 바느질과 길쌈만 하기로 결의했다.",
+                    "모두 머리를 깎고 군복을 입은 채 기차를 운전했다."
+                ],
+                answer: 0,
+                exp: "신지식을 배운 여성들의 의식이 깨어나면서 장옷과 쓰개치마를 없애자는 운동이 일어났고, 신여성들은 양산을 쓰고 양장 차림으로 당당히 시내를 걸어다녔습니다."
+            },
+            {
+                q: "1898년 서울 북촌의 양반 부인들이 여성의 권리 선언문을 발표하기 위해 조직한 단체의 이름과, 이들이 일요일마다 집회·토론회를 열고 여학교 설립 운동을 펼쳐 세운 학교의 이름은 무엇인가요?",
+                options: [
+                    "찬양회 - 순성 학교",
+                    "신민회 - 대성 학교",
+                    "보안회 - 배화 학당",
+                    "독립 협회 - 오산 학교"
+                ],
+                answer: 0,
+                exp: "1898년 서울 북촌의 양반 부인들은 '찬양회'를 조직해 여성 권리 선언문을 발표하고, 여학교 설립 운동의 결실로 '순성 학교'를 세웠습니다."
+            },
+            {
+                q: "우리의 국권이 외세에 빼앗길 위기에 처하자 애국심과 독립 정신을 불러일으키기 위해 우리말을 지키고 우리 역사를 연구하자며 활발히 일어난 운동을 무엇이라고 하나요?",
+                options: [
+                    "국학 운동",
+                    "국채 보상 운동",
+                    "위정척사 운동",
+                    "천주교 전파 운동"
+                ],
+                answer: 0,
+                exp: "국어와 국사 연구를 중심으로 애국심과 독립 정신을 일깨우려 한 운동을 '국학 운동'이라고 합니다."
+            },
+            {
+                q: "독립신문을 한글로 발행하는 데 큰 역할을 했고, 배재 학당에서 국어를 가르치며 한글 맞춤법의 기초가 된 《국어 문법》과 《말의 소리》 등 여러 문법책을 써서 우리 민족의 얼과 혼을 지키려 한 학자는 누구인가요?",
+                options: [
+                    "주시경",
+                    "지석영",
+                    "유길준",
+                    "이인직"
+                ],
+                answer: 0,
+                exp: "주시경 선생은 배재 학당에서 국어를 가르치고 《말의 소리》, 《국어 문법》 등을 저술하며 국어 연구에 큰 공을 세웠습니다."
+            },
+            {
+                q: "개화기 문학에서 순 한글로 쓰여 옛날의 나쁜 관습을 비판하고 신지식을 소개했던 '신소설'의 최초 작품과 그 작가가 바르게 연결된 것은 무엇인가요?",
+                options: [
+                    "이인직의 《혈의 누》",
+                    "김만중의 《사씨남정기》",
+                    "허균의 《홍길동전》",
+                    "박지원의 《열하일기》"
+                ],
+                answer: 0,
+                exp: "신소설은 순 한글로 쓰여 나쁜 구습을 비판하고 신지식을 소개했는데, 이인직의 《혈의 누》가 최초의 작품입니다."
+            },
+            {
+                q: "국사 연구에서 우리 민족의 역사를 한국인의 눈으로 연구하며 영웅들의 일대기를 펴낸 '박은식'과 '신채호'의 저서가 바르게 연결된 것은 무엇인가요?",
+                options: [
+                    "박은식: 《천개소문전》, 《동명성왕실기》 / 신채호: 《수군 제일 위인 이순신전》, 《을지문덕전》",
+                    "박은식: 《을지문덕전》, 《혈의 누》 / 신채호: 《천개소문전》, 《국어 문법》",
+                    "박은식: 《발해고》, 《산경표》 / 신채호: 《삼국사기》, 《삼국유사》",
+                    "박은식: 《목민심서》, 《흠흠신서》 / 신채호: 《언문지》, 《북학의》"
+                ],
+                answer: 0,
+                exp: "박은식은 《천개소문전》, 《동명성왕실기》 등을 썼고, 신채호는 《수군 제일 위인 이순신전》, 《을지문덕전》 등을 써서 애국심을 불러일으켰습니다."
+            },
+            {
+                q: "[세계 역사와 우리] 1879년 노르웨이의 극작가 입센이 발표한 희곡의 제목과, 자신이 단순히 사랑받는 인형 같은 삶을 살아왔다는 사실을 깨닫고 한 사람의 인간으로서 살기 위해 집을 뛰쳐나가는 주인공의 이름은 무엇인가요?",
+                options: [
+                    "《인형의 집》 - 노라",
+                    "《오만과 편견》 - 엘리자베스",
+                    "《작은 아씨들》 - 조",
+                    "《제인 에어》 - 제인"
+                ],
+                answer: 0,
+                exp: "1879년 노르웨이 극작가 입센이 발표한 《인형의 집》의 주인공 '노라'는 아내이기 이전에 한 사람의 인간으로 살기 위해 집을 나섭니다."
+            },
+            {
+                q: "[세계 역사와 우리] 유럽 여성 인권 운동의 결실로 1893년 세계 최초로 여성이 참정권(투표권 등 정치에 참여할 권리)을 얻은 나라는 어디인가요?",
+                options: [
+                    "뉴질랜드",
+                    "노르웨이",
+                    "영국",
+                    "미국"
+                ],
+                answer: 0,
+                exp: "여성 인권 운동의 결실로 1893년 뉴질랜드에서 세계 최초로 여성이 참정권을 얻었습니다."
+            },
+            {
+                q: "[세계 역사와 우리] 1898년 대한 제국의 수도 한성 북촌의 여성들이 발표한 권리 선언문에 논리정연하게 주장되어 있던 여성의 3대 권리는 무엇이었나요?",
+                options: [
+                    "여성들에게 정치에 참여하고, 직업을 가지며, 교육을 받을 권리를 주라고 주장했다.",
+                    "여성들에게 군대를 지휘하고, 세금을 걷으며, 외국과 조약을 맺을 권리를 주라고 주장했다.",
+                    "여성들에게 쓰개치마를 쓰고, 시집살이를 하며, 재혼하지 않을 권리를 주라고 주장했다.",
+                    "여성들에게 토지를 독점하고, 노비를 부리며, 과거 시험을 출제할 권리를 주라고 주장했다."
+                ],
+                answer: 0,
+                exp: "1898년 발표된 선언문에는 조선 시대에 사회적 활동이 금지됐던 여성들에게 참정권(정치 참여), 직업권(직업 가짐), 교육권(교육 받음)을 주라는 내용이 담겨 있었습니다."
+            },
+            {
+                q: "[신문 스크랩] 본문 102쪽에 실린 독립신문 기사 중 테두리가 이상하게 검고 굵게 칠해져 있는 까닭은 무엇인가요?",
+                options: [
+                    "사람이 죽었다는 것을 알리는 부고 기사라서 그렇다.",
+                    "임금님이 내린 축하 명령을 알리는 기사라서 그렇다.",
+                    "인쇄 기계에 먹물이 잘못 번져서 그렇다.",
+                    "새로 수입된 물건을 홍보하는 상업 광고라서 그렇다."
+                ],
+                answer: 0,
+                exp: "테두리가 검고 굵은 것은 사람이 죽었다는 것을 알리는 '부고 기사'이기 때문입니다."
+            },
+            {
+                q: "[신문 스크랩] 독립신문에 실린 서울 정동 '무리양행' 광고에서 미국으로부터 새로 수입되었으니 사 가라고 홍보한 물건은 무엇인가요?",
+                options: [
+                    "자전거",
+                    "비행기",
+                    "냉장고",
+                    "라디오"
+                ],
+                answer: 0,
+                exp: "무리양행 광고는 미국에서 새로 수입된 좋은 '자전거'를 팔고 있으니 사 가라는 내용입니다."
+            },
+            {
+                q: "[신문 스크랩] 독립신문이 '한국인의 병'이라고 소개하면서 실은 사진에는 당시 흔했던 어떤 풍습이 담겨 있나요?",
+                options: [
+                    "미신을 믿는 일이 흔해서 무당을 불러 굿을 하는 모습",
+                    "서양식 병원에서 줄을 서서 종두법 주사를 맞는 모습",
+                    "길거리에서 상투를 자르지 않겠다고 시위하는 모습",
+                    "전차를 타기 위해 정류장에 모여 있는 모습"
+                ],
+                answer: 0,
+                exp: "독립신문은 당시 미신을 믿어 무당을 불러 굿을 하는 일이 많았던 풍습을 '한국인의 병'이라며 사진과 함께 소개했습니다."
+            },
+            {
+                q: "[신문 스크랩] 대한민보에 실린 만평에서 배불뚝이로 그려져 비난받은 미국인 '콜브란'이 오늘날로 치면 '먹튀의 원조'라고 불리는 이유는 무엇인가요?",
+                options: [
+                    "대한 제국 황실과 함께 세운 한성 전기 회사를 일본 회사에 팔아 버리고 런던으로 도망갔기 때문에",
+                    "경인선 철도를 짓겠다고 돈을 받은 뒤 철도를 짓지 않고 미국으로 도망갔기 때문에",
+                    "육영 공원에서 월급만 미리 받고 수업을 한 번도 하지 않았기 때문에",
+                    "독립신문사의 인쇄기를 몰래 훔쳐서 팔아넘겼기 때문에"
+                ],
+                answer: 0,
+                exp: "미국인 콜브란은 황실과 함께 세운 한성 전기 회사를 일본 회사에 팔아넘기고 런던으로 달아나 대한민보 만평의 비판을 받았습니다."
+            },
+            {
+                q: "[신문 스크랩] 1899년 9월 19일 독립신문 기사에 “화륜거 구르는 소리는 우레와 같아 천지가 진동하고, 기관거의 굴뚝 연기는 반공에 솟아오르더라... 수레 속에 앉아 영창으로 내다보니... 나는 새도 미처 따르지 못하더라.”라고 묘사된 '수레'는 무엇을 가리키나요?",
+                options: [
+                    "기차",
+                    "자전거",
+                    "인력거",
+                    "우마차"
+                ],
+                answer: 0,
+                exp: "1899년 개통된 경인선 '기차(증기 기관차)'를 타 본 모습을 우레 같은 바퀴 소리와 굴뚝 연기, 빠른 속도로 생생하게 묘사한 기사입니다."
+            },
+            {
+                q: "[신문 스크랩] 1908년 최남선이 발행한 우리나라 최초의 청소년 잡지 표지에는 제목 글자가 무슨 색으로 인쇄되어 있어 청소년을 의미하는 색깔을 알 수 있나요?",
+                options: [
+                    "녹색",
+                    "노란색",
+                    "보라색",
+                    "검은색"
+                ],
+                answer: 0,
+                exp: "본문 103쪽 사진 설명에 '청소년을 의미하는 색깔이 예나 지금이나 녹색인 걸 알 수 있어.'라고 나와 있습니다."
+            },
+            {
+                q: "[신문 스크랩] 본문 103쪽에 소개된 삽화에서 멋진 모자를 들고 신사복을 입은 채 노동자의 손을 잡으며 열심히 공부하라고 격려하는 책을 쓴 인물은 누구인가요?",
+                options: [
+                    "유길준",
+                    "주시경",
+                    "지석영",
+                    "장지연"
+                ],
+                answer: 0,
+                exp: "노동자를 위해 유길준이 쓴 책(《노동야학독본》)에 나오는 삽화로, 신사복 차림의 유길준이 노동자의 손을 잡고 공부를 격려하고 있습니다."
+            },
+            {
+                q: "[신문 스크랩] 본문 103쪽 아래에 실린 황성신문의 잡화점 광고에 소개된 개화기 생활용품들에 해당하지 않는 것은 무엇인가요?",
+                options: [
+                    "눈이 번쩍 잘 보이게 하는 안경",
+                    "신사들이 즐겨 쓰는 중절모와 구두",
+                    "멋진 가방과 먼 곳을 볼 수 있는 망원경",
+                    "음식을 차갑게 보관하는 전기냉장고"
+                ],
+                answer: 3,
+                exp: "황성신문의 잡화점 광고에는 안경, 중절모, 구두, 가방, 망원경 등이 소개되어 있습니다."
+            },
+            {
+                q: "개화기에 근대 신문물이 들어오면서 달라진 거리와 사람들의 모습으로 본문 내용과 일치하는 것은 무엇인가요?",
+                options: [
+                    "긴 우산을 들고 곰방대를 입에 문 우체부가 우편물을 배달하고, 종로 거리에 전봇대가 세워져 나들이 때 우마차 대신 전차를 기다리게 되었다.",
+                    "모든 백성이 상투를 틀고 도포만 입어야 전차를 탈 수 있도록 법으로 정했다.",
+                    "전신과 전화는 오직 외국인들만 사용할 수 있고 왕실에서는 사용이 금지되었다.",
+                    "신문과 잡지는 모두 한문으로만 발행되어 양반들만 읽을 수 있었다."
+                ],
+                answer: 0,
+                exp: "긴 우산과 곰방대 차림의 우체부가 등장하고, 종로 거리에 전봇대와 전차가 다니며 한글·국한문 신문이 보급되는 등 큰 변화가 일어났습니다."
+            },
+            {
+                q: "7장 전체를 통해 알 수 있는 대한 제국 시기 애국지사들과 선각자들의 노력으로 가장 알맞은 것은 무엇인가요?",
+                options: [
+                    "외세의 침략으로 나라의 앞날이 어두운 속에서도 신문물을 받아들여 자주독립 국가를 이루려 했으며, 신문 발행·민족 학교 설립·국학 운동으로 민족의 자긍심과 독립 의지를 일깨웠다.",
+                    "서양에서 들어온 신문물이 나라를 망친다며 모든 병원과 학교, 신문사를 스스로 불태웠다.",
+                    "우리말과 우리 역사 연구를 중단하고 외국어 교육에만 모든 힘을 쏟았다.",
+                    "외세에 맞서는 것을 포기하고 모든 이권을 강대국에 무상으로 넘겨주었다."
+                ],
+                answer: 0,
+                exp: "애국지사들은 신문물을 바탕으로 자주독립 국가를 세우고자 했으며, 언론·교육·국학 운동을 통해 민족의 자긍심과 독립 정신을 키웠습니다."
+            }
+        ];
+
+        // 2부: 단답형 주관식 10문제 데이터 (객관식과 중복 없음)
+        const saQuestions = [
+            {
+                q: "문자나 숫자를 전기 신호로 바꾸어 전파나 전류로 보내는 통신으로, 근대 문물 중 가장 먼저 들어왔으며 청나라와 일본이 통신 이권을 차지하기 위해 서울과 인천·의주·부산 사이에 앞다퉈 설치한 이 통신 시설은 무엇인가요? (두 글자)",
+                answers: ["전신"],
+                displayAnswer: "전신",
+                exp: "문자나 숫자를 전기 신호로 바꾸어 보내는 통신은 '전신'이며, 근대 문물 중 가장 먼저 들어왔습니다."
+            },
+            {
+                q: "1887년 경복궁의 향원정에 처음 전깃불이 들어왔을 때, 발전기가 시원치 않아서 툭하면 불이 꺼지고 켜지기를 반복하자 사람들이 '꼭 건달같이 제멋대로'라며 붙인 전깃불의 별명은 무엇인가요? (세 글자)",
+                answers: ["건달불"],
+                displayAnswer: "건달불",
+                exp: "발전기가 시원치 않아 툭하면 불이 꺼지자 사람들은 제멋대로라며 '건달불'이라고 불렀습니다."
+            },
+            {
+                q: "갑신정변 때 다친 민영익을 선교사 알렌이 서양 의술로 고쳐 준 것이 왕실과 인연이 되어 세워진 우리나라 최초의 서양식 병원 이름은 무엇인가요? (처음 이름 또는 나중에 바꾼 이름 세 글자)",
+                answers: ["광혜원", "제중원"],
+                displayAnswer: "광혜원 (또는 제중원)",
+                exp: "최초의 서양식 병원은 '광혜원'이며, 나중에 이름을 '제중원'으로 바꾸었습니다."
+            },
+            {
+                q: "1883년 함경남도 원산 사람들이 개항장에서 세를 넓혀 가는 일본 상인에 맞서려고 돈을 모으고 나라의 지원도 받아 세운 학교로, 우리나라 근대 교육의 출발점으로 기록되는 이 학교의 이름은 무엇인가요? (네 글자)",
+                answers: ["원산학사"],
+                displayAnswer: "원산 학사",
+                exp: "1883년 원산 주민들이 힘을 모아 세운 우리나라 최초의 근대 학교는 '원산 학사'입니다."
+            },
+            {
+                q: "1886년 나라에서 세운 공립 학원으로, 헐버트 선생 등을 교사로 초빙해 주로 양반 자제들에게 과학·수학·지리·국제법 같은 신지식과 외국어를 가르친 교육 기관의 이름은 무엇인가요? (네 글자)",
+                answers: ["육영공원"],
+                displayAnswer: "육영 공원",
+                exp: "1886년 정부가 세워 신지식과 외국어를 가르친 공립 학원은 '육영 공원'입니다."
+            },
+            {
+                q: "외국인 선교사가 세운 우리나라 최초의 여성 사립 학교로, 명성 황후가 '배꽃같이 순결하고 아름답다'는 뜻의 교명을 지어 준 학교의 이름은 무엇인가요? (네 글자)",
+                answers: ["이화학당"],
+                displayAnswer: "이화 학당",
+                exp: "우리나라 최초의 여성 사립 학교는 선교사 스크랜턴 부인이 세우고 명성 황후가 이름을 지어 준 '이화 학당'입니다."
+            },
+            {
+                q: "1898년 서울 북촌의 양반 부인들이 조직한 찬양회가 황성신문과 독립신문에 발표한 글로, 여성들에게 정치 참여·직업·교육의 권리를 주라고 당당하게 알린 우리나라 최초의 여성 권리 선언문 이름은 무엇인가요? (네 글자)",
+                answers: ["여권통문", "여학교설시통문"],
+                displayAnswer: "여권통문",
+                exp: "1898년 북촌 여성들이 여성의 참정권·직업권·교육권을 주장하며 발표한 권리 선언문은 '여권통문'입니다."
+            },
+            {
+                q: "종두법을 보급하고 우리말 연구에도 앞장선 지석영 선생의 주장을 받아들여, 1907년 나라(대한 제국 정부)에서 우리말과 글을 체계적으로 연구하기 위해 세운 기관의 이름은 무엇인가요? (다섯 글자)",
+                answers: ["국문연구소"],
+                displayAnswer: "국문 연구소",
+                exp: "1907년 정부에서 우리말과 한글을 연구하기 위해 세운 기관은 '국문 연구소'입니다."
+            },
+            {
+                q: "유길준이 미국과 유럽 나라들을 여행하면서 보고 느낀 바를 담아낸 기행문으로, 우리나라 최초로 국문에 한문을 섞어 사용하여 이후 신문과 잡지에 국한문 혼용체가 널리 쓰이게 한 책의 제목은 무엇인가요? (네 글자)",
+                answers: ["서유견문"],
+                displayAnswer: "서유견문",
+                exp: "유길준이 서양 각국을 여행하고 돌아와 우리나라 최초로 국한문 혼용체로 쓴 기행문은 《서유견문》입니다."
+            },
+            {
+                q: "1908년 최남선이 발행한 우리나라 최초의 청소년 잡지 이름은 무엇인가요? (두 글자)",
+                answers: ["소년"],
+                displayAnswer: "소년",
+                exp: "1908년 최남선이 발행한 우리나라 최초의 청소년 잡지는 《소년》입니다."
+            }
+        ];
+
+        let firstUnansweredElement = null;
+
+        // 초기 렌더링
+        function renderQuiz() {
+            const mcContainer = document.getElementById("mcContainer");
+            const saContainer = document.getElementById("saContainer");
+
+            mcContainer.innerHTML = mcQuestions.map((item, idx) => {
+                const qNum = idx + 1;
+                const optionsHtml = item.options.map((opt, oIdx) => `
+                    <label class="option-label" id="mc_${idx}_label_${oIdx}">
+                        <input type="radio" name="mc_${idx}" value="${oIdx}" onchange="handleMcChange(${idx}, ${oIdx})">
+                        <span>${oIdx + 1}) ${opt}</span>
+                    </label>
+                `).join("");
+
+                return `
+                    <div class="question-card" id="qcard_mc_${idx}">
+                        <div class="q-header">
+                            <span class="q-num">${qNum}</span>
+                            <div class="q-title">${item.q}</div>
+                        </div>
+                        <div class="options-list">
+                            ${optionsHtml}
+                        </div>
+                        <div class="feedback-box" id="feedback_mc_${idx}"></div>
+                    </div>
+                `;
+            }).join("");
+
+            saContainer.innerHTML = saQuestions.map((item, idx) => {
+                const qNum = idx + 41;
+                return `
+                    <div class="question-card short-answer-card" id="qcard_sa_${idx}">
+                        <div class="q-header">
+                            <span class="q-num">${qNum}</span>
+                            <div class="q-title">${item.q}</div>
+                        </div>
+                        <div class="short-input-wrap">
+                            <input type="text" class="short-input" id="sa_input_${idx}" placeholder="정답을 입력하세요" oninput="handleSaInput(${idx})" autocomplete="off">
+                        </div>
+                        <div class="feedback-box" id="feedback_sa_${idx}"></div>
+                    </div>
+                `;
+            }).join("");
+
+            updateProgress();
+        }
+
+        function handleMcChange(qIdx, selectedIdx) {
+            const card = document.getElementById(`qcard_mc_${qIdx}`);
+            card.classList.remove("unanswered-warning");
+            for (let i = 0; i < 4; i++) {
+                const lbl = document.getElementById(`mc_${qIdx}_label_${i}`);
+                if (i === selectedIdx) {
+                    lbl.classList.add("selected");
+                } else {
+                    lbl.classList.remove("selected");
+                }
+            }
+            updateProgress();
+        }
+
+        function handleSaInput(sIdx) {
+            const card = document.getElementById(`qcard_sa_${sIdx}`);
+            const val = document.getElementById(`sa_input_${sIdx}`).value.trim();
+            if (val.length > 0) {
+                card.classList.remove("unanswered-warning");
+            }
+            updateProgress();
+        }
+
+        function updateProgress() {
+            let answeredCount = 0;
+
+            for (let i = 0; i < mcQuestions.length; i++) {
+                const checked = document.querySelector(`input[name="mc_${i}"]:checked`);
+                if (checked) answeredCount++;
+            }
+
+            for (let i = 0; i < saQuestions.length; i++) {
+                const val = document.getElementById(`sa_input_${i}`).value.trim();
+                if (val.length > 0) answeredCount++;
+            }
+
+            const total = mcQuestions.length + saQuestions.length;
+            const percent = Math.round((answeredCount / total) * 100);
+
+            document.getElementById("progressText").textContent = `진행률: ${answeredCount} / ${total} (${percent}%)`;
+            document.getElementById("progressFill").style.width = `${percent}%`;
+        }
+
+        // 문자열 정규화 (공백 및 특수기호 제거)
+        function normalizeAnswer(str) {
+            return str.replace(/\s+/g, "").replace(/[<>《》"'「」『』()·]/g, "").toLowerCase();
+        }
+
+        // 채점 함수
+        function gradeQuiz() {
+            let unansweredNumbers = [];
+            firstUnansweredElement = null;
+
+            // 모든 경고 테두리 초기화
+            document.querySelectorAll(".question-card").forEach(el => el.classList.remove("unanswered-warning"));
+
+            // 1. 객관식 미응답 확인
+            for (let i = 0; i < mcQuestions.length; i++) {
+                const checked = document.querySelector(`input[name="mc_${i}"]:checked`);
+                if (!checked) {
+                    unansweredNumbers.push(i + 1);
+                    const card = document.getElementById(`qcard_mc_${i}`);
+                    card.classList.add("unanswered-warning");
+                    if (!firstUnansweredElement) firstUnansweredElement = card;
+                }
+            }
+
+            // 2. 단답형 주관식 미응답 확인
+            for (let i = 0; i < saQuestions.length; i++) {
+                const val = document.getElementById(`sa_input_${i}`).value.trim();
+                if (val === "") {
+                    unansweredNumbers.push(i + 41);
+                    const card = document.getElementById(`qcard_sa_${i}`);
+                    card.classList.add("unanswered-warning");
+                    if (!firstUnansweredElement) firstUnansweredElement = card;
+                }
+            }
+
+            // 안 푼 문제가 하나라도 있으면 채점하지 않고 경고 메시지 표시
+            if (unansweredNumbers.length > 0) {
+                const previewList = unansweredNumbers.slice(0, 10).join(", ") + (unansweredNumbers.length > 10 ? ` 외 ${unansweredNumbers.length - 10}문항` : "번");
+                document.getElementById("modalMessage").innerHTML = `
+                    아직 풀지 않은 문제가 <strong>${unansweredNumbers.length}개</strong> 있습니다.<br>
+                    모든 문제를 다 풀어야 채점할 수 있습니다!<br>
+                    <span style="display:inline-block; margin-top:8px; font-size:0.86rem; color:#b45309; background:#fef3c7; padding:4px 10px; border-radius:6px;">
+                        미완료 문항: ${previewList}
+                    </span>
+                `;
+                document.getElementById("warningModal").style.display = "flex";
+                return;
+            }
+
+            // 모든 문제를 다 푼 경우 채점 진행
+            let mcCorrect = 0;
+            let saCorrect = 0;
+
+            // 객관식 채점
+            mcQuestions.forEach((item, idx) => {
+                const checked = document.querySelector(`input[name="mc_${idx}"]:checked`);
+                const userChoice = parseInt(checked.value, 10);
+                const isCorrect = (userChoice === item.answer);
+                if (isCorrect) mcCorrect++;
+
+                const card = document.getElementById(`qcard_mc_${idx}`);
+                card.classList.remove("correct", "incorrect");
+                card.classList.add(isCorrect ? "correct" : "incorrect");
+
+                for (let oIdx = 0; oIdx < 4; oIdx++) {
+                    const lbl = document.getElementById(`mc_${idx}_label_${oIdx}`);
+                    const radio = lbl.querySelector("input");
+                    radio.disabled = true;
+                    lbl.classList.remove("correct-option", "wrong-option");
+                    if (oIdx === item.answer) {
+                        lbl.classList.add("correct-option");
+                    } else if (oIdx === userChoice && !isCorrect) {
+                        lbl.classList.add("wrong-option");
+                    }
+                }
+
+                const fb = document.getElementById(`feedback_mc_${idx}`);
+                fb.style.display = "block";
+                fb.innerHTML = `
+                    <div class="feedback-status ${isCorrect ? 'pass' : 'fail'}">
+                        ${isCorrect ? '⭕ 정답입니다! (+2점)' : `❌ 오답입니다. (정답: ${item.answer + 1}번 ${item.options[item.answer]})`}
+                    </div>
+                    <div>💡 ${item.exp}</div>
+                `;
+            });
+
+            // 단답형 주관식 채점 (정답 반드시 표시)
+            saQuestions.forEach((item, idx) => {
+                const inputEl = document.getElementById(`sa_input_${idx}`);
+                const userRaw = inputEl.value.trim();
+                const userNorm = normalizeAnswer(userRaw);
+                const acceptedNorms = item.answers.map(a => normalizeAnswer(a));
+                const isCorrect = acceptedNorms.includes(userNorm);
+                if (isCorrect) saCorrect++;
+
+                inputEl.disabled = true;
+
+                const card = document.getElementById(`qcard_sa_${idx}`);
+                card.classList.remove("correct", "incorrect");
+                card.classList.add(isCorrect ? "correct" : "incorrect");
+
+                const fb = document.getElementById(`feedback_sa_${idx}`);
+                fb.style.display = "block";
+                fb.innerHTML = `
+                    <div class="feedback-status ${isCorrect ? 'pass' : 'fail'}">
+                        ${isCorrect ? '⭕ 정답입니다! (+2점)' : `❌ 오답입니다. (입력한 답: ${userRaw})`}
+                    </div>
+                    <div style="margin: 6px 0;">
+                        <span class="short-answer-reveal">정답: ${item.displayAnswer}</span>
+                    </div>
+                    <div>💡 ${item.exp}</div>
+                `;
+            });
+
+            const totalCorrect = mcCorrect + saCorrect;
+            const totalScore = totalCorrect * 2; // 50문항 * 2점 = 100점 만점
+
+            document.getElementById("finalScore").textContent = totalScore;
+            document.getElementById("totalCorrectStat").textContent = `${totalCorrect} / 50문제`;
+            document.getElementById("mcCorrectStat").textContent = `${mcCorrect} / 40문제`;
+            document.getElementById("saCorrectStat").textContent = `${saCorrect} / 10문제`;
+
+            let msg = "";
+            if (totalScore === 100) {
+                msg = "완벽합니다! 『한국사 뛰어넘기 5』 7장 '눈이 번쩍 귀가 번쩍 신문물이 들어오다' 내용을 완벽히 마스터하셨네요! 🎉";
+            } else if (totalScore >= 80) {
+                msg = "훌륭해요! 개화기 신문물의 도입과 근대 교육, 국학 운동을 아주 잘 이해하고 있습니다. 틀린 문제만 가볍게 복습해 보세요! 👍";
+            } else if (totalScore >= 60) {
+                msg = "잘했어요! 아래 표시된 정답과 해설을 읽으며 헷갈렸던 개념을 다시 정리해 보세요. 😊";
+            } else {
+                msg = "끝까지 문제를 모두 풀어낸 점이 멋집니다! 해설을 꼼꼼히 확인하고 한 번 더 도전해 보세요! 💪";
+            }
+            document.getElementById("resultSubtext").textContent = msg;
+
+            const resultCard = document.getElementById("resultCard");
+            resultCard.style.display = "block";
+            document.getElementById("submitBtn").style.display = "none";
+            document.getElementById("resetBtn").style.display = "block";
+
+            resultCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        function closeModal() {
+            document.getElementById("warningModal").style.display = "none";
+            if (firstUnansweredElement) {
+                firstUnansweredElement.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+        }
+
+        function resetQuiz() {
+            document.getElementById("resultCard").style.display = "none";
+            document.getElementById("submitBtn").style.display = "block";
+            document.getElementById("resetBtn").style.display = "none";
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        window.addEventListener("DOMContentLoaded", renderQuiz);
+    </script>
+</body>
+</html>
