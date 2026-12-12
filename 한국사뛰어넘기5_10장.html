@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>한국사 뛰어넘기 5 - 10장 나라 밖에서 불꽃처럼 독립운동을 펼치다 퀴즈</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --primary-bg: #eff6ff;
+            --accent: #d97706;
+            --success: #16a34a;
+            --success-bg: #f0fdf4;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --text-main: #1f2937;
+            --text-sub: #4b5563;
+            --border: #e5e7eb;
+            --card-bg: #ffffff;
+            --bg-body: #f3f4f6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", "맑은 고딕", sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+
+        /* 상단 고정 진행률 바 */
+        .sticky-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 16px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .sticky-inner {
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        .progress-track {
+            flex: 1;
+            height: 10px;
+            background-color: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            border-radius: 999px;
+            transition: width 0.25s ease;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+
+        /* 헤더 카드 */
+        .header-card {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 28px 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 20px rgba(30, 58, 138, 0.15);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .header-card h1 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            word-break: keep-all;
+        }
+
+        .header-card p {
+            font-size: 0.95rem;
+            opacity: 0.92;
+            word-break: keep-all;
+        }
+
+        .info-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .info-pill {
+            background: rgba(15, 23, 42, 0.25);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* 섹션 구분 타이틀 */
+        .section-header {
+            background: #ffffff;
+            border-left: 6px solid var(--primary);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin: 28px 0 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .section-header.short-answer {
+            border-left-color: var(--accent);
+        }
+
+        .section-header h2 {
+            font-size: 1.25rem;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .section-header p {
+            font-size: 0.9rem;
+            color: var(--text-sub);
+        }
+
+        /* 문제 카드 */
+        .question-card {
+            background: var(--card-bg);
+            border: 2px solid transparent;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: border-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .question-card.unanswered-warning {
+            border-color: #f59e0b;
+            background-color: #fffbeb;
+        }
+
+        .question-card.correct {
+            border-color: var(--success);
+            background-color: var(--success-bg);
+        }
+
+        .question-card.incorrect {
+            border-color: var(--danger);
+            background-color: var(--danger-bg);
+        }
+
+        .q-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .q-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            height: 34px;
+            padding: 0 8px;
+            border-radius: 8px;
+            background: var(--primary-bg);
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.92rem;
+            flex-shrink: 0;
+        }
+
+        .short-answer-card .q-num {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .q-title {
+            font-size: 1.03rem;
+            font-weight: 700;
+            color: var(--text-main);
+            word-break: keep-all;
+            padding-top: 3px;
+        }
+
+        /* 객관식 보기 스타일 */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            background: #ffffff;
+            transition: all 0.15s ease;
+            font-size: 0.96rem;
+            word-break: keep-all;
+        }
+
+        .option-label:hover {
+            border-color: var(--primary-light);
+            background: var(--primary-bg);
+        }
+
+        .option-label input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .option-label.selected {
+            border-color: var(--primary);
+            background-color: var(--primary-bg);
+            font-weight: 600;
+        }
+
+        .option-label.correct-option {
+            border-color: var(--success);
+            background-color: #dcfce7;
+            font-weight: 700;
+            color: #14532d;
+        }
+
+        .option-label.wrong-option {
+            border-color: var(--danger);
+            background-color: #fee2e2;
+            color: #7f1d1d;
+            text-decoration: line-through;
+        }
+
+        /* 단답형 주관식 입력창 */
+        .short-input-wrap {
+            margin-top: 6px;
+        }
+
+        .short-input {
+            width: 100%;
+            padding: 13px 16px;
+            font-size: 1rem;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #ffffff;
+        }
+
+        .short-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+        }
+
+        /* 채점 피드백 박스 */
+        .feedback-box {
+            display: none;
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .feedback-status {
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .feedback-status.pass {
+            color: var(--success);
+        }
+
+        .feedback-status.fail {
+            color: var(--danger);
+        }
+
+        .short-answer-reveal {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: #fef3c7;
+            color: #92400e;
+            font-weight: 700;
+        }
+
+        /* 하단 버튼 및 결과 영역 */
+        .action-area {
+            margin-top: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px 24px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #ffffff;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.99);
+        }
+
+        .btn-reset {
+            width: 100%;
+            padding: 14px 24px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            background: #e2e8f0;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            display: none;
+        }
+
+        /* 결과 성적표 카드 */
+        .result-card {
+            display: none;
+            background: #ffffff;
+            border: 3px solid var(--primary);
+            border-radius: 16px;
+            padding: 28px 20px;
+            margin-top: 24px;
+            text-align: center;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+        }
+
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: var(--primary-bg);
+            border: 6px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+
+        .score-number {
+            font-size: 2.3rem;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1.1;
+        }
+
+        .score-unit {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            font-weight: 700;
+        }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .stat-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 8px;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            margin-bottom: 4px;
+        }
+
+        .stat-value {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        /* 모달 알림창 */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 16px;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            border-radius: 16px;
+            max-width: 420px;
+            width: 100%;
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            animation: popIn 0.2s ease-out;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.92); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-icon {
+            font-size: 2.4rem;
+            margin-bottom: 8px;
+        }
+
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--danger);
+            margin-bottom: 8px;
+        }
+
+        .modal-desc {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            margin-bottom: 18px;
+            word-break: keep-all;
+        }
+
+        .modal-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            .header-card {
+                padding: 22px 18px;
+            }
+            .header-card h1 {
+                font-size: 1.35rem;
+            }
+            .question-card {
+                padding: 16px;
+            }
+            .q-title {
+                font-size: 0.98rem;
+            }
+            .option-label {
+                padding: 11px 12px;
+                font-size: 0.92rem;
+            }
+            .result-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 상단 고정 진행 상태바 -->
+    <div class="sticky-bar">
+        <div class="sticky-inner">
+            <span class="progress-text" id="progressText">진행률: 0 / 50 (0%)</span>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 헤더 -->
+        <div class="header-card">
+            <span class="badge">한국사 뛰어넘기 5 (스푼북) · 제10장</span>
+            <h1>10. 나라 밖에서 불꽃처럼 독립운동을 펼치다</h1>
+            <p>본문과 연표, 세계 역사와 우리(만주 사변과 윤봉길 의거), 인물 박물관(의사와 열사) 내용을 바탕으로 구성된 50문항 종합 퀴즈입니다. 모든 문제를 다 풀어야 채점이 진행됩니다.</p>
+            <div class="info-pills">
+                <span class="info-pill">객관식 40문항 (80점)</span>
+                <span class="info-pill">단답형 주관식 10문항 (20점)</span>
+                <span class="info-pill">총 50문항 · 100점 만점 (문항당 2점)</span>
+            </div>
+        </div>
+
+        <!-- 성적 결과 카드 (채점 후 상단에 표시) -->
+        <div class="result-card" id="resultCard">
+            <div class="score-circle">
+                <span class="score-number" id="finalScore">0</span>
+                <span class="score-unit">/ 100점</span>
+            </div>
+            <h2 id="resultHeadline" style="margin-bottom: 6px; font-size: 1.35rem;">채점 완료!</h2>
+            <p id="resultSubtext" style="color: var(--text-sub); font-size: 0.95rem;"></p>
+            <div class="result-stats">
+                <div class="stat-box">
+                    <div class="stat-label">전체 맞은 문제 수</div>
+                    <div class="stat-value" id="totalCorrectStat">0 / 50</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">객관식 정답 수</div>
+                    <div class="stat-value" id="mcCorrectStat">0 / 40</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">단답형 정답 수</div>
+                    <div class="stat-value" id="saCorrectStat">0 / 10</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1부: 객관식 40문항 -->
+        <div class="section-header">
+            <h2>[1부] 객관식 40문항 (1번 ~ 40번)</h2>
+            <p>각 문제에서 가장 알맞은 보기를 하나씩 골라 주세요. (문항당 2점)</p>
+        </div>
+        <div id="mcContainer"></div>
+
+        <!-- 2부: 단답형 주관식 10문항 -->
+        <div class="section-header short-answer">
+            <h2>[2부] 단답형 주관식 10문항 (41번 ~ 50번)</h2>
+            <p>빈칸에 알맞은 정답을 직접 입력해 주세요. 채점 시 정답과 해설이 함께 표시됩니다. (문항당 2점)</p>
+        </div>
+        <div id="saContainer"></div>
+
+        <!-- 하단 제출 버튼 -->
+        <div class="action-area">
+            <button type="button" class="btn-submit" id="submitBtn" onclick="gradeQuiz()">채점하기 (50문항 완료 후 클릭)</button>
+            <button type="button" class="btn-reset" id="resetBtn" onclick="resetQuiz()">다시 풀기</button>
+        </div>
+    </div>
+
+    <!-- 미완료 문항 안내 모달 -->
+    <div class="modal-overlay" id="warningModal">
+        <div class="modal-box">
+            <div class="modal-icon">⚠️</div>
+            <div class="modal-title">문제를 모두 풀어 주세요!</div>
+            <div class="modal-desc" id="modalMessage">아직 풀지 않은 문제가 있습니다. 모든 문제를 다 풀어야 채점할 수 있습니다.</div>
+            <button type="button" class="modal-btn" onclick="closeModal()">미완료 문제로 이동하기</button>
+        </div>
+    </div>
+
+    <script>
+        // 1부: 객관식 40문제 데이터 (단답형 10문제와 중복되지 않음)
+        const mcQuestions = [
+        {
+                "q": "[연표] 1866년, 1876년, 1882년에 일어난 역사적 사건이 연도 순서대로 바르게 연결된 것은 무엇인가요?",
+                "options": [
+                        "병인양요 - 강화도 조약 - 임오군란",
+                        "임오군란 - 병인양요 - 강화도 조약",
+                        "강화도 조약 - 임오군란 - 병인양요",
+                        "병인양요 - 임오군란 - 강화도 조약"
+                ],
+                "answer": 0,
+                "exp": "연표에서 1866년 병인양요, 1876년 강화도 조약, 1882년 임오군란 순서로 일어났음을 확인할 수 있습니다."
+        },
+        {
+                "q": "[연표] 1887년, 1894년, 1895년에 있었던 역사적 사건이 연도 순서대로 바르게 나열된 것은 무엇인가요?",
+                "options": [
+                        "동학 농민 운동이 일어나다 - 경복궁에 전기가 들어오다 - 단발령이 내려지다",
+                        "경복궁에 전기가 들어오다 - 동학 농민 운동이 일어나다 - 단발령이 내려지다",
+                        "단발령이 내려지다 - 동학 농민 운동이 일어나다 - 경복궁에 전기가 들어오다",
+                        "경복궁에 전기가 들어오다 - 단발령이 내려지다 - 동학 농민 운동이 일어나다"
+                ],
+                "answer": 1,
+                "exp": "1887년 경복궁에 전기가 들어왔고, 1894년 동학 농민 운동, 1895년 단발령 순서로 일어났습니다."
+        },
+        {
+                "q": "[연표] 1905년, 1910년, 1919년에 일어난 역사적 사건이 연도 순서대로 바르게 연결된 것은 무엇인가요?",
+                "options": [
+                        "한·일 병합 조약 - 을사늑약 - 3·1 운동",
+                        "3·1 운동 - 을사늑약 - 한·일 병합 조약",
+                        "을사늑약 - 한·일 병합 조약 - 3·1 운동",
+                        "강화도 조약 - 한·일 병합 조약 - 3·1 운동"
+                ],
+                "answer": 2,
+                "exp": "1905년 을사늑약, 1910년 한·일 병합 조약, 1919년 3·1 운동 순서로 일어났습니다."
+        },
+        {
+                "q": "[연표] 10장 도입부 연표에서 붉은 글씨로 강조된 마지막 사건과 그 연도는 무엇인가요?",
+                "options": [
+                        "1919년 3·1 운동이 일어나다",
+                        "1920년 독립군이 첫 승리를 거두다",
+                        "1940년 임시 정부 군대가 조직되다",
+                        "1932년 윤봉길 의사 의거"
+                ],
+                "answer": 3,
+                "exp": "10장 연표의 맨 마지막에는 붉은 글씨로 '1932년 윤봉길 의사 의거'가 강조되어 있습니다."
+        },
+        {
+                "q": "3·1 운동이 일어난 뒤 좀 더 체계적인 조직이 필요하다고 느껴 나라 안팎에 세워진 세 임시 정부의 위치와 이름이 바르게 연결된 것은 무엇인가요?",
+                "options": [
+                        "블라디보스토크: 대한 국민 의회 / 상하이: 대한민국 임시 정부 / 한성: 한성 정부",
+                        "블라디보스토크: 한성 정부 / 상하이: 대한 국민 의회 / 한성: 대한민국 임시 정부",
+                        "블라디보스토크: 대한민국 임시 정부 / 상하이: 한성 정부 / 한성: 대한 국민 의회",
+                        "도쿄: 대한 국민 의회 / 베이징: 대한민국 임시 정부 / 평양: 한성 정부"
+                ],
+                "answer": 0,
+                "exp": "3·1 운동 이후 나라 밖에는 블라디보스토크의 대한 국민 의회와 상하이의 대한민국 임시 정부가, 나라 안에는 한성의 한성 정부가 세워졌습니다."
+        },
+        {
+                "q": "나라 안팎으로 흩어져 있던 임시 정부를 협상을 통해 하나로 통합하면서, 정부의 위치를 중국 '상하이'로 결정한 까닭은 무엇이었나요?",
+                "options": [
+                        "한반도와 육지로 바로 붙어 있어 걸어서 하루 만에 오갈 수 있었기 때문에",
+                        "일제의 영향력이 덜 미치는 지역인 데다 세계 여러 나라와도 교류하기 편리한 위치였기 때문에",
+                        "당시 중국의 수도이자 청나라 황제가 머무르는 궁궐이 있었기 때문에",
+                        "한국인 이주민이 전 세계에서 가장 많이 모여 사는 농촌 지역이었기 때문에"
+                ],
+                "answer": 1,
+                "exp": "상하이는 일제의 영향력이 덜 미치는 지역인 데다 외교와 국제 교류에 편리한 위치여서 독립운동의 근거지로 삼기에 알맞았습니다."
+        },
+        {
+                "q": "1919년 9월 수립된 대한민국 임시 정부의 나라 이름 유래와 역사적 의의로 옳은 것은 무엇인가요?",
+                "options": [
+                        "고려의 국명을 이어받았으며, 왕이 모든 권한을 갖는 군주 정부였다.",
+                        "조선의 국명을 이어받았으며, 양반들만 참여하는 귀족 정부였다.",
+                        "대한 제국의 국명을 이어받아 '대한민국'으로 지었으며, 모든 국민이 주인이 된다는 민주주의 원칙에 따라 세워진 최초의 민주 정부이다.",
+                        "외국 열강이 지어 준 이름이며, 1년만 활동하고 곧바로 해산되었다."
+                ],
+                "answer": 2,
+                "exp": "대한민국 임시 정부는 대한 제국의 국명을 이어받아 '대한민국'이라 이름 짓고, 황제가 아닌 국민이 주인인 민주주의 원칙에 따라 세워진 최초의 민주 정부입니다."
+        },
+        {
+                "q": "대한민국 임시 정부의 대표적인 외교 활동으로, 제1차 세계 대전 후 열린 '파리 강화 회의'에 민족 대표로 파견된 인물과 '미국 정부'를 상대로 활발한 외교 활동을 펼친 인물이 바르게 짝지어진 것은 무엇인가요?",
+                "options": [
+                        "파리 강화 회의: 이승만 / 미국 외교: 김규식",
+                        "파리 강화 회의: 김구 / 미국 외교: 홍범도",
+                        "파리 강화 회의: 김좌진 / 미국 외교: 지청천",
+                        "파리 강화 회의: 김규식 / 미국 외교: 이승만"
+                ],
+                "answer": 3,
+                "exp": "임시 정부는 파리 강화 회의에 김규식을 민족 대표로 보내 독립 의지를 알렸고, 이승만이 중심이 되어 미국 정부를 상대로 외교 활동을 펼쳤습니다."
+        },
+        {
+                "q": "대한민국 임시 정부가 독립을 이루기 위해 펼친 다양한 활동으로 본문 133쪽에 소개되지 않은 것은 무엇인가요?",
+                "options": [
+                        "일본 총독부와 협력하여 조선의 철도와 공장을 함께 건설했다.",
+                        "독립운동 자금을 마련하고 만주 지역에서 펼쳐지는 독립운동을 이끌었다.",
+                        "신문을 펴내 국내외 동포들에게 독립운동 소식을 알리고, 역사책을 펴내는 기관도 두었다.",
+                        "1940년에는 임시 정부의 정식 군대를 만들어 일제와 맞서 싸웠다."
+                ],
+                "answer": 0,
+                "exp": "임시 정부는 외교 활동, 군자금 마련, 만주 독립운동 지도, 신문 발행, 사료 편찬, 정식 군대 창설 등 다방면에서 항일 독립운동을 이끌었습니다."
+        },
+        {
+                "q": "임시 정부가 나아갈 방향을 놓고 민족 지도자들 사이에 의견이 엇갈리는 분열 속에서도, 광복의 그날까지 끊임없이 임시 정부를 이끌고 앞으로 나아간 지도자는 누구인가요?",
+                "options": [
+                        "김규식",
+                        "김구",
+                        "양세봉",
+                        "장제스"
+                ],
+                "answer": 1,
+                "exp": "민족 지도자들 사이의 분열 속에서도 대한민국 임시 정부는 김구 선생의 지도 아래 광복의 날까지 흔들리지 않고 나아갔습니다."
+        },
+        {
+                "q": "나라를 잃은 뒤에도 일제와 무력으로 맞서 싸우기 위해 서간도에 독립운동 기지를 마련하고 무장 투쟁을 전개할 때, 나라 안팎에서 독립군이 조직되게 한 커다란 정신적 힘이자 원동력이 된 사건은 무엇이었나요?",
+                "options": [
+                        "갑신정변",
+                        "임오군란",
+                        "3·1 운동",
+                        "강화도 조약"
+                ],
+                "answer": 2,
+                "exp": "본문 134쪽에서 3·1 운동은 무장 독립 투쟁을 이끄는 정신적 힘이자 나라 안팎에서 독립군이 조직되게 한 커다란 원동력이었다고 설명합니다."
+        },
+        {
+                "q": "국경 근처에서 일본군을 공격하던 독립군 부대가 국내로 직접 들어와 일본군과 경찰서 등 식민 통치 기관을 공격해 일제를 긴장시킬 때 건넜던 두 강은 무엇인가요?",
+                "options": [
+                        "한강과 낙동강",
+                        "금강과 영산강",
+                        "대동강과 청천강",
+                        "압록강과 두만강"
+                ],
+                "answer": 3,
+                "exp": "독립군 부대는 국경의 압록강과 두만강을 건너 국내로 진입해 일본군과 경찰서 등 식민 통치 기관을 공격했습니다."
+        },
+        {
+                "q": "1920년 6월 만주에서 독립군 역사상 일본군에 맞서 처음으로 승리를 거둔 부대와 그 지도자, 그리고 전투에서 승리할 수 있었던 결정적 요인이 바르게 연결된 것은 무엇인가요?",
+                "options": [
+                        "홍범도 장군의 대한 독립군 / 현지 지형을 훤히 꿰고 있어 일본군을 마음대로 주무르며 싸웠다.",
+                        "김좌진 장군의 북로 군정서 / 일본군보다 대포와 비행기를 훨씬 많이 보유하고 있었다.",
+                        "양세봉 장군의 조선 혁명군 / 영국군의 공중 폭격 지원을 받았다.",
+                        "지청천 장군의 한국 독립군 / 일본군이 스스로 무기를 버리고 항복했다."
+                ],
+                "answer": 0,
+                "exp": "1920년 6월 홍범도 장군이 이끄는 대한 독립군 등은 현지 지형을 훤히 꿰고 있어서 일본군을 크게 물리치고 첫 승리를 거두었습니다."
+        },
+        {
+                "q": "1920년 6월 전투에서 패배한 일본군이 대규모 부대를 이끌고 독립군을 수색하러 나서면서 만주의 한인들에게 저지르려 한 만행은 무엇이었나요?",
+                "options": [
+                        "한인들에게 무료로 농토를 나누어 주어 회유하려 했다.",
+                        "독립군을 숨겨 주지 못하게 한인 마을을 불태워 쑥대밭으로 만들려 했다.",
+                        "한인들을 모두 일본 도쿄로 이주시켜 교육하려 했다.",
+                        "한인들과 평화 조약을 맺고 만주에서 즉시 철수하려 했다."
+                ],
+                "answer": 1,
+                "exp": "패배에 분노한 일본군은 '독립군을 숨겨 주지 못하게 한인 마을을 불태워 쑥대밭으로 만들어라!'라며 무자비한 보복 수색에 나섰습니다."
+        },
+        {
+                "q": "1920년 10월 21일부터 26일까지 엿새 동안 대규모 일본군에 맞서 연합하여 싸워 독립군 역사상 가장 큰 승리를 거둔 두 핵심 지도자와 부대가 바르게 짝지어진 것은 무엇인가요?",
+                "options": [
+                        "양세봉의 조선 혁명군 + 김원봉의 조선 의용대",
+                        "지청천의 한국 독립군 + 이승만의 외교 위원부",
+                        "김좌진의 북로 군정서 + 홍범도의 대한 독립군",
+                        "강우규의 대한 노인단 + 박상진의 대한 광복회"
+                ],
+                "answer": 2,
+                "exp": "1920년 10월 김좌진이 이끄는 북로 군정서와 홍범도가 이끄는 대한 독립군 등이 연합하여 엿새 동안의 전투에서 압승을 거두었습니다."
+        },
+        {
+                "q": "1920년 10월 대규모 일본군과의 전투에서 독립군이 일본군에 비해 무기도 열악하고 군인 수도 적었음에도 압승을 거둘 수 있었던 비결 두 가지는 무엇이었나요?",
+                "options": [
+                        "러시아 군대의 대규모 지원과 최신식 전차 사용",
+                        "전쟁을 피하는 외교 협상과 뇌물 제공",
+                        "일본군 내부의 반란과 태풍으로 인한 홍수",
+                        "반드시 이기고야 말겠다는 강한 정신력과 지형을 이용하여 적절히 치고 빠지는 전술"
+                ],
+                "answer": 3,
+                "exp": "열악한 무기와 적은 병력에도 불구하고 독립군은 반드시 이기겠다는 강한 정신력과 지형을 활용한 치고 빠지는 전술로 압승했습니다."
+        },
+        {
+                "q": "3·1 운동 이후 연해주에서 노인들이 독립운동을 위해 조직한 단체의 이름과, 1919년 서울역에서 새로 부임한 사이토 총독의 마차에 폭탄을 던진 단원은 누구인가요?",
+                "options": [
+                        "대한 노인단 - 강우규",
+                        "대한 국민 의회 - 이준",
+                        "공립 협회 - 전명운",
+                        "대동 보국회 - 장인환"
+                ],
+                "answer": 0,
+                "exp": "연해주에서 조직된 '대한 노인단'의 강우규 의사는 1919년 서울역에서 사이토 총독이 마차에 오를 때 폭탄을 던졌습니다."
+        },
+        {
+                "q": "1919년 12월 폭력 투쟁으로 독립을 되찾고자 조직된 비밀 조직의 단장을 맡았으며, 나중에 대한민국 임시 정부에서 맡게 된 중요한 직책이 바르게 연결된 인물은 누구인가요?",
+                "options": [
+                        "신채호 - 외무부장",
+                        "김원봉 - 군무부장",
+                        "이봉창 - 국무총리",
+                        "윤봉길 - 재무부장"
+                ],
+                "answer": 1,
+                "exp": "단장을 맡았던 김원봉은 나중에 대한민국 임시 정부의 '군무부장'이라는 중요한 직책을 맡게 됩니다."
+        },
+        {
+                "q": "1920년대 폭력 투쟁 비밀 조직의 대표적인 단원인 김익상, 김상옥, 나석주 의사가 각각 폭탄을 던진 일제의 기관이 바르게 연결된 것은 무엇인가요?",
+                "options": [
+                        "김익상: 종로 경찰서 / 김상옥: 동양 척식 주식회사 / 나석주: 조선 총독부",
+                        "김익상: 동양 척식 주식회사 / 김상옥: 조선 총독부 / 나석주: 종로 경찰서",
+                        "김익상: 조선 총독부 / 김상옥: 종로 경찰서 / 나석주: 동양 척식 주식회사",
+                        "김익상: 서울역 / 김상옥: 훙커우 공원 / 나석주: 명동 성당"
+                ],
+                "answer": 2,
+                "exp": "김익상은 조선 총독부에, 김상옥은 종로 경찰서에, 나석주는 동양 척식 주식회사(및 식산 은행)에 폭탄을 던졌습니다."
+        },
+        {
+                "q": "조선 총독부·종로 경찰서·동양 척식 주식회사 등에 폭탄을 던진 세 단원 가운데, 거사 뒤 일본 경찰과 거리에서 치열하게 대치하며 싸우다가 스스로 목숨을 끊어 순국한 두 의사는 누구인가요?",
+                "options": [
+                        "김익상, 강우규",
+                        "이봉창, 윤봉길",
+                        "전명운, 장인환",
+                        "김상옥, 나석주"
+                ],
+                "answer": 3,
+                "exp": "김상옥 의사와 나석주 의사는 의거 직후 수많은 일본 경찰과 거리에서 맞서 싸우다가 스스로 목숨을 끊어 순국했습니다."
+        },
+        {
+                "q": "김구가 임시 정부에 활기를 불어넣고자 조직한 단체의 첫 의거로, 1932년 1월 일본 도쿄에서 히로히토 일본 국왕이 탄 마차에 폭탄을 던진 의사는 누구인가요?",
+                "options": [
+                        "이봉창 의사",
+                        "강우규 의사",
+                        "이재명 의사",
+                        "김익상 의사"
+                ],
+                "answer": 0,
+                "exp": "이봉창 의사는 1932년 1월 일본 도쿄에서 일본 국왕이 탄 마차에 폭탄을 던져 일제에 우리 민족의 독립 의지를 강렬하게 각인시켰습니다."
+        },
+        {
+                "q": "1932년 4월 29일 윤봉길 의사가 폭탄을 던진 장소와 당시 일본이 그곳에서 열고 있던 축하연의 명목이 바르게 짝지어진 것은 무엇인가요?",
+                "options": [
+                        "일본 도쿄 왕궁 앞 / 러·일 전쟁 승리 기념 축하연",
+                        "상하이 훙커우 공원 / 만주 사변 승리와 일본 국왕의 생일 기념 축하연",
+                        "만주 하얼빈 역 / 한·일 병합 기념 축하연",
+                        "중국 충칭 광장 / 태평양 전쟁 개전 축하연"
+                ],
+                "answer": 1,
+                "exp": "1932년 4월 29일 윤봉길 의사는 만주 사변 승리와 일본 국왕의 생일을 기념하는 축하연이 열리던 상하이 훙커우 공원 단상에 폭탄을 던졌습니다."
+        },
+        {
+                "q": "윤봉길 의사의 의거로 일본 고관들이 다수 살상되자 “중국의 백만 대군도 하지 못한 일을 일개 조선 청년이 해냈다.”라며 크게 감격하여 대한민국 임시 정부를 적극 후원해 준 중국의 총통은 누구인가요?",
+                "options": [
+                        "쑨원",
+                        "위안스카이",
+                        "장제스",
+                        "푸이"
+                ],
+                "answer": 2,
+                "exp": "중국의 총통 장제스는 윤봉길 의사의 쾌거에 크게 감격하여 이후 대한민국 임시 정부를 적극 후원해 주었습니다."
+        },
+        {
+                "q": "1930년대 독립군을 대표하며 활약했던 두 부대와 지도자(그중 중국군과 힘을 합쳐 큰 활약을 펼친 부대 포함)가 바르게 연결된 것은 무엇인가요?",
+                "options": [
+                        "홍범도의 북로 군정서, 김좌진의 대한 독립군",
+                        "김구의 대한 노인단, 김원봉의 한성 정부",
+                        "안중근의 대한의군, 이승만의 공립 협회",
+                        "양세봉의 조선 혁명군, 지청천의 한국 독립군"
+                ],
+                "answer": 3,
+                "exp": "1930년대 대표 독립군 부대로는 양세봉의 조선 혁명군과 중국군과 연합해 활약한 지청천의 한국 독립군이 있었습니다."
+        },
+        {
+                "q": "1940년 9월 17일 중국 충칭에서 지청천을 사령관으로 하여 임시 정부의 정식 주력 부대가 조직된 뒤, 중국군과 연합 작전을 펼치다가 합류하여 전력을 더욱 강화시킨 부대는 무엇인가요?",
+                "options": [
+                        "조선 의용대",
+                        "별기군",
+                        "시위대",
+                        "진위대"
+                ],
+                "answer": 0,
+                "exp": "일제에 맞서 중국군과 연합 작전을 펼쳤던 '조선 의용대'가 합류하면서 임시 정부 주력 부대의 전력이 더욱 강화되었습니다."
+        },
+        {
+                "q": "1940년 조직된 임시 정부 주력 부대의 규모가 점점 커질 수 있었던 두 가지 배경으로 본문 140쪽에 설명된 내용은 무엇인가요?",
+                "options": [
+                        "미국과 소련의 정규군 병사들이 대거 입대했기 때문에",
+                        "중국 각지에서 활동하던 독립군이 합류하고, 일본 군대에 강제로 끌려갔던 한국 청년들이 탈출하여 들어왔기 때문에",
+                        "국내에서 조선 총독부가 공식적으로 군인을 모집해 보내 주었기 때문에",
+                        "일본군 장교들이 전쟁을 반대하며 단체로 귀순했기 때문에"
+                ],
+                "answer": 1,
+                "exp": "중국 각지의 독립군이 합류하고, 일본군에 강제로 끌려갔던 한국 청년들이 목숨을 걸고 탈출해 찾아오면서 규모가 점점 커졌습니다."
+        },
+        {
+                "q": "1941년 일본이 태평양 전쟁을 일으키자 대한민국 임시 정부가 취한 조치와, 멀리 인도와 미얀마 전선에서 어느 나라 군대에 협력하여 어떤 임무를 수행했는지 바르게 연결된 것은 무엇인가요?",
+                "options": [
+                        "중립을 선언함 / 미국군에 협력해 전투기를 조종함",
+                        "일본과 휴전을 맺음 / 프랑스군에 협력해 보급품을 운반함",
+                        "일본에 선전 포고를 함 / 영국군에 협력하여 포로들을 통역하는 임무를 맡음",
+                        "상하이로 복귀함 / 러시아군에 협력해 철도를 건설함"
+                ],
+                "answer": 2,
+                "exp": "1941년 임시 정부는 일본에 선전 포고를 하고 연합국과 함께 싸웠으며, 인도와 미얀마 전선에서는 영국군에 협력해 포로 통역 등의 임무를 수행했습니다."
+        },
+        {
+                "q": "제2차 세계 대전 막바지에 일본과 손잡았던 이탈리아와 독일이 이미 항복하자, 임시 정부 군대가 일제의 후방을 노려 계획했으나 출정 명령을 기다리던 중 일제의 항복으로 실행되지 못한 작전은 무엇인가요?",
+                "options": [
+                        "도쿄 상륙 작전",
+                        "만주 수복 작전",
+                        "상하이 탈환 작전",
+                        "국내 진입 작전"
+                ],
+                "answer": 3,
+                "exp": "임시 정부 군대는 패망을 앞둔 일제의 후방을 노려 '국내 진입 작전'을 계획하고 있었으나, 출정 명령을 기다리던 중 일제가 연합국에 항복해 실행되지 못했습니다."
+        },
+        {
+                "q": "1943년 미국·영국·중국 3국이 한국을 독립시킬 것이라고 공식 결의한 데 이어, 1945년에 다시 한 번 한국의 독립을 확인한 국제 선언의 이름은 무엇인가요?",
+                "options": [
+                        "포츠담 선언",
+                        "파리 선언",
+                        "헤이그 선언",
+                        "시모노세키 선언"
+                ],
+                "answer": 0,
+                "exp": "1943년 회담에 이어 1945년 '포츠담 선언'에서도 다시 한 번 한국의 독립을 확인했으며, 이는 끈질긴 독립운동의 성과였습니다."
+        },
+        {
+                "q": "[세계 역사와 우리] 1931년 일본이 만주를 장악하려는 음모를 꾸며 '만주 사변'을 일으키기 위해 스스로 저지른 조작 사건은 무엇이었나요?",
+                "options": [
+                        "베이징의 천안문 광장에 폭탄을 던진 뒤 조선인이 했다고 뒤집어씌웠다.",
+                        "류타오후에 있는 남만주 철도를 스스로 파괴한 뒤 이를 중국이 벌인 일이라며 트집을 잡아 전쟁을 일으켰다.",
+                        "상하이의 영국 영사관을 습격한 뒤 러시아가 벌인 일이라고 발표했다.",
+                        "블라디보스토크 항구를 봉쇄한 뒤 미국 배가 공격했다고 거짓 보도했다."
+                ],
+                "answer": 1,
+                "exp": "일본은 1931년 류타오후의 남만주 철도를 스스로 파괴하고 중국 소행이라 트집 잡아 만주 사변을 일으켰습니다."
+        },
+        {
+                "q": "[세계 역사와 우리] 만주 전역을 점령한 일본이 1932년 3월 1일 세운 허수아비 국가의 황제로 내세운 청나라의 마지막 황제와, 1933년 일본군이 철수 권유를 거절하고 탈퇴한 국제 기구가 바르게 연결된 것은 무엇인가요?",
+                "options": [
+                        "광서제 - 유엔(UN)",
+                        "건륭제 - 만국 우편 연합",
+                        "푸이 - 국제 연맹",
+                        "서태후 - 유럽 연합"
+                ],
+                "answer": 2,
+                "exp": "일본은 청나라 마지막 황제 '푸이'를 허수아비 황제로 세웠고, 중국의 호소를 받은 '국제 연맹'이 철수를 권유하자 1933년 국제 연맹을 탈퇴했습니다."
+        },
+        {
+                "q": "[인물 박물관] 1908년 미국 샌프란시스코에서 친일파 미국인 외교 고문 스티븐스를 의거한 전명운 의사와 장인환 의사가 각각 소속되어 있던 미국 한인 단체가 바르게 짝지어진 것은 무엇인가요?",
+                "options": [
+                        "전명운: 대동 보국회 / 장인환: 공립 협회",
+                        "전명운: 대한 노인단 / 장인환: 신민회",
+                        "전명운: 단지 동맹회 / 장인환: 대한 광복회",
+                        "전명운: 공립 협회 / 장인환: 대동 보국회"
+                ],
+                "answer": 3,
+                "exp": "본문 142쪽 인물 박물관에 따르면 전명운 의사는 공립 협회 회원, 장인환 의사는 대동 보국회 회원이었습니다."
+        },
+        {
+                "q": "[인물 박물관] 1908년 전명운 의사와 장인환 의사의 이민 및 활동에 대한 설명으로 본문 142쪽 내용과 일치하는 것은 무엇인가요?",
+                "options": [
+                        "전명운은 1905년 하와이로 이민했고, 장인환은 1904년 하와이로 이민해 철도 노동자로 생활하다가 의거 후 10년 징역을 복역했다.",
+                        "두 의사 모두 1919년 3·1 운동 이후 미국으로 망명해 의사 활동을 시작했다.",
+                        "장인환 의사가 먼저 스티븐스를 저격했고, 1년 뒤 전명운 의사가 다시 공격했다.",
+                        "두 의사 모두 의거 직후 체포되어 미국 법원에서 사형을 선고받았다."
+                ],
+                "answer": 0,
+                "exp": "전명운은 블라디보스토크를 거쳐 1905년 하와이로 이민했고, 장인환은 1904년 하와이로 이민해 철도 노동자로 일하다가 전명운의 의거에 잇따라 스티븐스에게 중상을 입히고 10년 징역을 살았습니다."
+        },
+        {
+                "q": "[인물 박물관] 1909년 러시아 하얼빈에서 이토 히로부미를 저격한 안중근 의사에 대한 설명으로 본문 142쪽 내용과 일치하지 않는 것은 무엇인가요?",
+                "options": [
+                        "정친회, 일명 단지 동맹회 회원이었으며 1879년 황해도 해주에서 출생했다.",
+                        "1909년 명동 성당 앞에서 군밤 장수로 위장하고 있다가 의거를 치렀다.",
+                        "학교를 설립한 교육 운동가이자 사상가였다.",
+                        "의병을 지휘한 대한의군 참모 중장이었다."
+                ],
+                "answer": 1,
+                "exp": "1909년 명동 성당 앞에서 군밤 장수로 위장해 이완용을 칼로 찌른 인물은 안중근 의사가 아니라 이재명 의사입니다."
+        },
+        {
+                "q": "[인물 박물관] 공립 협회 회원으로 1907년 하와이에서 귀국한 뒤, 1909년 명동 성당에서 군밤 장수로 위장하고 있다가 매국노 이완용을 칼로 찔러 체포 후 사형당한 의사는 누구인가요?",
+                "options": [
+                        "김익상",
+                        "김상옥",
+                        "이재명",
+                        "나석주"
+                ],
+                "answer": 2,
+                "exp": "1887년 평안북도 선천 출생인 이재명 의사는 1909년 명동 성당에서 군밤 장수로 위장하고 있다가 이완용을 칼로 찔렀습니다."
+        },
+        {
+                "q": "[인물 박물관] 1919년 경성에 잠입하여 제2대 총독 사이토에게 폭탄을 투척한 강우규 의사의 의거 결과로 본문 142쪽에 기록된 내용은 무엇인가요?",
+                "options": [
+                        "사이토 총독을 즉사시키고 만주로 무사히 탈출했다.",
+                        "폭탄이 터지지 않아 아무런 피해도 발생하지 않았다.",
+                        "일본 경찰과 3일 동안 시가전을 벌이다가 스스로 목숨을 끊었다.",
+                        "사이토 총독 암살에는 실패했으나 신문 기자·군인·일본 경찰 등 37명이 죽고 다쳤으며, 체포되어 사형당했다."
+                ],
+                "answer": 3,
+                "exp": "강우규 의사의 의거는 총독 암살에는 실패했으나 신문 기자·군인·일본 경찰 등 37명이 사상당했고, 강우규 의사는 체포되어 사형당했습니다."
+        },
+        {
+                "q": "[인물 박물관] 교사로 지내다 비밀 조직에 가입해 1921년 조선 총독부에 폭탄을 던진 김익상 의사가 이듬해인 1922년 상하이에서 벌인 활동과 그의 최후로 옳은 것은 무엇인가요?",
+                "options": [
+                        "상하이에서 일본 육군 대장 암살을 시도하다 실패해 일본 감옥에 무기수로 투옥되었고, 감형 출소했으나 일본 형사에게 암살되었다.",
+                        "상하이에서 대한민국 임시 정부의 초대 대통령으로 선출되어 평생 활동했다.",
+                        "상하이에서 조선 총독을 암살하는 데 성공하고 미국으로 망명했다.",
+                        "상하이에서 야학교를 세워 학생들을 가르치다가 광복을 맞이했다."
+                ],
+                "answer": 0,
+                "exp": "김익상 의사는 1922년 상하이에서 일본 육군 대장 암살을 시도하다 실패해 무기수로 복역했고, 감형 출소 뒤 일본 형사에게 암살되었습니다."
+        },
+        {
+                "q": "[인물 박물관] 1923년 종로 경찰서에 폭탄을 던진 김상옥 의사가 스무 살 때 세운 교육 기관과 3·1 운동 당시 겪은 일로 바르게 연결된 것은 무엇인가요?",
+                "options": [
+                        "부흥 야학원 설립 / 10년 징역 복역",
+                        "동흥 야학교 설립 / 고향에서 3·1 운동을 주도하다 붙잡혀 6개월 복역",
+                        "오산 학교 설립 / 서대문 감옥에서 순국",
+                        "대성 학교 설립 / 만주로 망명"
+                ],
+                "answer": 1,
+                "exp": "김상옥 의사는 스무 살 때 동흥 야학교를 설립한 교육 운동가였으며, 고향에서 3·1 운동을 주도하다 붙잡혀 6개월을 복역했습니다."
+        },
+        {
+                "q": "[인물 박물관] 1926년 나석주 의사가 동양 척식 주식회사와 함께 폭탄을 던진 일제의 또 다른 경제 착취 기관과, 1932년 이봉창 의사가 거사 직전 맹세하며 남긴 자필 문서가 바르게 짝지어진 것은 무엇인가요?",
+                "options": [
+                        "조선 총독부 / 2·8 독립 선언문",
+                        "종로 경찰서 / 기미 독립 선언서",
+                        "식산 은행 / 이봉창 의사 선언문",
+                        "만주 철도 회사 / 농민독본"
+                ],
+                "answer": 2,
+                "exp": "나석주 의사는 1926년 '식산 은행'과 동양 척식 주식회사에 폭탄을 던졌고, 이봉창 의사는 거사 직전 '이봉창 의사 선언문'을 자필로 남겼습니다."
+        },
+        {
+                "q": "[인물 박물관] 충청남도 예산 출신인 윤봉길 의사가 1932년 상하이 의거에 앞서 농민의 경제적 자립과 문맹 퇴치를 위해 1928년에 세운 교육 기관과 직접 쓴 책이 바르게 연결된 것은 무엇인가요?",
+                "options": [
+                        "동흥 야학교 / 한국 통사",
+                        "배재 학당 / 국어 문법",
+                        "원산 학사 / 서유견문",
+                        "부흥 야학원 / 농민독본"
+                ],
+                "answer": 3,
+                "exp": "윤봉길 의사는 1928년 고향에 '부흥 야학원'을 세우고 '농민독본'을 써서 농민 계몽과 경제적 자립에 앞장선 교육 운동가였습니다."
+        }
+];
+
+        // 2부: 단답형 주관식 10문제 데이터 (객관식과 중복 없음)
+        const saQuestions = [
+        {
+                "q": "나라를 잃은 후에도 일제와 무력으로 맞서 싸울 준비를 하기 위해 서간도에 독립운동 기지를 마련하고, 나석주 의사를 비롯한 수많은 독립투사를 길러 낸 무관 학교의 이름은 무엇인가요? (여섯 글자)",
+                "answers": [
+                        "신흥무관학교"
+                ],
+                "displayAnswer": "신흥 무관 학교",
+                "exp": "서간도에 독립운동 기지를 마련하고 '신흥 무관 학교'를 통해 수많은 독립투사와 독립군을 길러 냈습니다."
+        },
+        {
+                "q": "1920년 6월 홍범도 장군이 이끄는 대한 독립군 등이 현지 지형을 이용해 일본군을 격파한 전투로, 독립군 역사상 일본에 맞서 처음으로 거둔 승리의 이름은 무엇인가요? (다섯 글자)",
+                "answers": [
+                        "봉오동전투"
+                ],
+                "displayAnswer": "봉오동 전투",
+                "exp": "1920년 6월 만주 봉오동에서 일본군을 물리친 '봉오동 전투'는 독립군 역사상 일본에 맞서 처음으로 거둔 승리입니다."
+        },
+        {
+                "q": "1920년 10월 21일부터 26일까지 엿새 동안 김좌진의 북로 군정서와 홍범도의 대한 독립군 등이 연합하여 대규모 일본군을 압승으로 물리친, 독립군 전투 역사상 가장 큰 승리의 이름은 무엇인가요? (다섯 글자)",
+                "answers": [
+                        "청산리대첩",
+                        "청산리전투"
+                ],
+                "displayAnswer": "청산리 대첩",
+                "exp": "1920년 10월 21~26일 엿새 동안 펼쳐진 '청산리 대첩'은 독립군 전투 역사상 가장 큰 승리로 기억됩니다."
+        },
+        {
+                "q": "1919년 12월 폭력 투쟁으로 독립을 되찾겠다며 김원봉을 단장으로 조직되었고, 김익상·김상옥·나석주 등이 소속되어 일제의 핵심 기관에 폭탄을 던진 비밀 조직의 이름은 무엇인가요? (세 글자)",
+                "answers": [
+                        "의열단"
+                ],
+                "displayAnswer": "의열단",
+                "exp": "1919년 12월 김원봉을 단장으로 결성되어 일제 요인 암살과 식민 기관 파괴를 펼친 비밀 조직은 '의열단'입니다."
+        },
+        {
+                "q": "김원봉의 부탁을 받은 신채호가 1923년에 발표한 글로, '외나무다리에 선 마음으로 폭력으로 일제와 맞서 싸우자'며 의열단이 지켜 나갈 강령을 담은 선언문의 이름은 무엇인가요? (여섯 글자)",
+                "answers": [
+                        "조선혁명선언"
+                ],
+                "displayAnswer": "조선 혁명 선언",
+                "exp": "신채호는 1923년 의열단의 활동 지침이자 강령인 '조선 혁명 선언'을 발표했습니다."
+        },
+        {
+                "q": "대한민국 임시 정부의 주석 김구가 의열 투쟁을 벌이며 임시 정부에 활기를 불어넣기 위해 조직한 단체로, 이봉창 의사와 윤봉길 의사가 소속되어 의거를 펼친 단체의 이름은 무엇인가요? (다섯 글자)",
+                "answers": [
+                        "한인애국단"
+                ],
+                "displayAnswer": "한인 애국단",
+                "exp": "김구 주석이 임시 정부의 활력을 되찾기 위해 조직하고 이봉창·윤봉길 의사가 활약한 단체는 '한인 애국단'입니다."
+        },
+        {
+                "q": "1940년 김구가 중국의 지원을 받아 충칭에서 지청천을 사령관으로 하여 조직한 대한민국 임시 정부의 정식 주력 부대 이름은 무엇인가요? (다섯 글자)",
+                "answers": [
+                        "한국광복군",
+                        "광복군"
+                ],
+                "displayAnswer": "한국광복군",
+                "exp": "1940년 충칭에서 지청천을 사령관으로 조직된 대한민국 임시 정부의 정식 군대는 '한국광복군'입니다."
+        },
+        {
+                "q": "1943년 미국·영국·중국 3국이 일본에 대한 전후 문제를 논의하며 제2차 세계 대전 이후 최초로 '노예 상태에 있는 한국을 독립시킬 것'이라고 공식 결의한 회담의 이름은 무엇인가요? (다섯 글자)",
+                "answers": [
+                        "카이로회담",
+                        "카이로선언"
+                ],
+                "displayAnswer": "카이로 회담",
+                "exp": "1943년 미국·영국·중국 3국이 만나 한국의 독립을 최초로 공식 결의한 회담은 '카이로 회담'입니다."
+        },
+        {
+                "q": "1931년 만주 사변을 일으켜 1년 만에 만주 전역을 점령한 일본이, 1932년 3월 1일 청나라의 마지막 황제 푸이를 내세워 세운 허수아비 국가의 이름은 무엇인가요? (세 글자)",
+                "answers": [
+                        "만주국"
+                ],
+                "displayAnswer": "만주국",
+                "exp": "일본은 만주를 점령한 뒤 1932년 3월 1일 청나라 마지막 황제 푸이를 앞세워 허수아비 국가인 '만주국'을 세웠습니다."
+        },
+        {
+                "q": "칼이나 총, 폭탄 등 무력으로 항거하여 의롭게 돌아가신 분을 '의사'라고 한다면, 서대문 감옥에서 만세를 부르다 돌아가신 유관순처럼 주로 맨몸으로 저항하여 순국하신 분을 무엇이라고 부르나요? (두 글자)",
+                "answers": [
+                        "열사"
+                ],
+                "displayAnswer": "열사",
+                "exp": "무력으로 항거한 분은 '의사', 유관순처럼 주로 맨몸으로 저항하여 순국하신 분은 '열사'라고 부릅니다."
+        }
+];
+
+        let firstUnansweredElement = null;
+
+        // 초기 렌더링
+        function renderQuiz() {
+            const mcContainer = document.getElementById("mcContainer");
+            const saContainer = document.getElementById("saContainer");
+
+            mcContainer.innerHTML = mcQuestions.map((item, idx) => {
+                const qNum = idx + 1;
+                const optionsHtml = item.options.map((opt, oIdx) => `
+                    <label class="option-label" id="mc_${idx}_label_${oIdx}">
+                        <input type="radio" name="mc_${idx}" value="${oIdx}" onchange="handleMcChange(${idx}, ${oIdx})">
+                        <span>${oIdx + 1}) ${opt}</span>
+                    </label>
+                `).join("");
+
+                return `
+                    <div class="question-card" id="qcard_mc_${idx}">
+                        <div class="q-header">
+                            <span class="q-num">${qNum}</span>
+                            <div class="q-title">${item.q}</div>
+                        </div>
+                        <div class="options-list">
+                            ${optionsHtml}
+                        </div>
+                        <div class="feedback-box" id="feedback_mc_${idx}"></div>
+                    </div>
+                `;
+            }).join("");
+
+            saContainer.innerHTML = saQuestions.map((item, idx) => {
+                const qNum = idx + 41;
+                return `
+                    <div class="question-card short-answer-card" id="qcard_sa_${idx}">
+                        <div class="q-header">
+                            <span class="q-num">${qNum}</span>
+                            <div class="q-title">${item.q}</div>
+                        </div>
+                        <div class="short-input-wrap">
+                            <input type="text" class="short-input" id="sa_input_${idx}" placeholder="정답을 입력하세요" oninput="handleSaInput(${idx})" autocomplete="off">
+                        </div>
+                        <div class="feedback-box" id="feedback_sa_${idx}"></div>
+                    </div>
+                `;
+            }).join("");
+
+            updateProgress();
+        }
+
+        function handleMcChange(qIdx, selectedIdx) {
+            const card = document.getElementById(`qcard_mc_${qIdx}`);
+            card.classList.remove("unanswered-warning");
+            for (let i = 0; i < 4; i++) {
+                const lbl = document.getElementById(`mc_${qIdx}_label_${i}`);
+                if (i === selectedIdx) {
+                    lbl.classList.add("selected");
+                } else {
+                    lbl.classList.remove("selected");
+                }
+            }
+            updateProgress();
+        }
+
+        function handleSaInput(sIdx) {
+            const card = document.getElementById(`qcard_sa_${sIdx}`);
+            const val = document.getElementById(`sa_input_${sIdx}`).value.trim();
+            if (val.length > 0) {
+                card.classList.remove("unanswered-warning");
+            }
+            updateProgress();
+        }
+
+        function updateProgress() {
+            let answeredCount = 0;
+
+            for (let i = 0; i < mcQuestions.length; i++) {
+                const checked = document.querySelector(`input[name="mc_${i}"]:checked`);
+                if (checked) answeredCount++;
+            }
+
+            for (let i = 0; i < saQuestions.length; i++) {
+                const val = document.getElementById(`sa_input_${i}`).value.trim();
+                if (val.length > 0) answeredCount++;
+            }
+
+            const total = mcQuestions.length + saQuestions.length;
+            const percent = Math.round((answeredCount / total) * 100);
+
+            document.getElementById("progressText").textContent = `진행률: ${answeredCount} / ${total} (${percent}%)`;
+            document.getElementById("progressFill").style.width = `${percent}%`;
+        }
+
+        // 문자열 정규화 (공백 및 특수기호 제거)
+        function normalizeAnswer(str) {
+            return str.replace(/\s+/g, "").replace(/[<>《》"'「」『』()·]/g, "").toLowerCase();
+        }
+
+        // 채점 함수
+        function gradeQuiz() {
+            let unansweredNumbers = [];
+            firstUnansweredElement = null;
+
+            // 모든 경고 테두리 초기화
+            document.querySelectorAll(".question-card").forEach(el => el.classList.remove("unanswered-warning"));
+
+            // 1. 객관식 미응답 확인
+            for (let i = 0; i < mcQuestions.length; i++) {
+                const checked = document.querySelector(`input[name="mc_${i}"]:checked`);
+                if (!checked) {
+                    unansweredNumbers.push(i + 1);
+                    const card = document.getElementById(`qcard_mc_${i}`);
+                    card.classList.add("unanswered-warning");
+                    if (!firstUnansweredElement) firstUnansweredElement = card;
+                }
+            }
+
+            // 2. 단답형 주관식 미응답 확인
+            for (let i = 0; i < saQuestions.length; i++) {
+                const val = document.getElementById(`sa_input_${i}`).value.trim();
+                if (val === "") {
+                    unansweredNumbers.push(i + 41);
+                    const card = document.getElementById(`qcard_sa_${i}`);
+                    card.classList.add("unanswered-warning");
+                    if (!firstUnansweredElement) firstUnansweredElement = card;
+                }
+            }
+
+            // 안 푼 문제가 하나라도 있으면 채점하지 않고 경고 메시지 표시
+            if (unansweredNumbers.length > 0) {
+                const previewList = unansweredNumbers.slice(0, 10).join(", ") + (unansweredNumbers.length > 10 ? ` 외 ${unansweredNumbers.length - 10}문항` : "번");
+                document.getElementById("modalMessage").innerHTML = `
+                    아직 풀지 않은 문제가 <strong>${unansweredNumbers.length}개</strong> 있습니다.<br>
+                    모든 문제를 다 풀어야 채점할 수 있습니다!<br>
+                    <span style="display:inline-block; margin-top:8px; font-size:0.86rem; color:#b45309; background:#fef3c7; padding:4px 10px; border-radius:6px;">
+                        미완료 문항: ${previewList}
+                    </span>
+                `;
+                document.getElementById("warningModal").style.display = "flex";
+                return;
+            }
+
+            // 모든 문제를 다 푼 경우 채점 진행
+            let mcCorrect = 0;
+            let saCorrect = 0;
+
+            // 객관식 채점
+            mcQuestions.forEach((item, idx) => {
+                const checked = document.querySelector(`input[name="mc_${idx}"]:checked`);
+                const userChoice = parseInt(checked.value, 10);
+                const isCorrect = (userChoice === item.answer);
+                if (isCorrect) mcCorrect++;
+
+                const card = document.getElementById(`qcard_mc_${idx}`);
+                card.classList.remove("correct", "incorrect");
+                card.classList.add(isCorrect ? "correct" : "incorrect");
+
+                for (let oIdx = 0; oIdx < 4; oIdx++) {
+                    const lbl = document.getElementById(`mc_${idx}_label_${oIdx}`);
+                    const radio = lbl.querySelector("input");
+                    radio.disabled = true;
+                    lbl.classList.remove("correct-option", "wrong-option");
+                    if (oIdx === item.answer) {
+                        lbl.classList.add("correct-option");
+                    } else if (oIdx === userChoice && !isCorrect) {
+                        lbl.classList.add("wrong-option");
+                    }
+                }
+
+                const fb = document.getElementById(`feedback_mc_${idx}`);
+                fb.style.display = "block";
+                fb.innerHTML = `
+                    <div class="feedback-status ${isCorrect ? 'pass' : 'fail'}">
+                        ${isCorrect ? '⭕ 정답입니다! (+2점)' : `❌ 오답입니다. (정답: ${item.answer + 1}번 ${item.options[item.answer]})`}
+                    </div>
+                    <div>💡 ${item.exp}</div>
+                `;
+            });
+
+            // 단답형 주관식 채점 (정답 반드시 표시)
+            saQuestions.forEach((item, idx) => {
+                const inputEl = document.getElementById(`sa_input_${idx}`);
+                const userRaw = inputEl.value.trim();
+                const userNorm = normalizeAnswer(userRaw);
+                const acceptedNorms = item.answers.map(a => normalizeAnswer(a));
+                const isCorrect = acceptedNorms.includes(userNorm);
+                if (isCorrect) saCorrect++;
+
+                inputEl.disabled = true;
+
+                const card = document.getElementById(`qcard_sa_${idx}`);
+                card.classList.remove("correct", "incorrect");
+                card.classList.add(isCorrect ? "correct" : "incorrect");
+
+                const fb = document.getElementById(`feedback_sa_${idx}`);
+                fb.style.display = "block";
+                fb.innerHTML = `
+                    <div class="feedback-status ${isCorrect ? 'pass' : 'fail'}">
+                        ${isCorrect ? '⭕ 정답입니다! (+2점)' : `❌ 오답입니다. (입력한 답: ${userRaw})`}
+                    </div>
+                    <div style="margin: 6px 0;">
+                        <span class="short-answer-reveal">정답: ${item.displayAnswer}</span>
+                    </div>
+                    <div>💡 ${item.exp}</div>
+                `;
+            });
+
+            const totalCorrect = mcCorrect + saCorrect;
+            const totalScore = totalCorrect * 2; // 50문항 * 2점 = 100점 만점
+
+            document.getElementById("finalScore").textContent = totalScore;
+            document.getElementById("totalCorrectStat").textContent = `${totalCorrect} / 50문제`;
+            document.getElementById("mcCorrectStat").textContent = `${mcCorrect} / 40문제`;
+            document.getElementById("saCorrectStat").textContent = `${saCorrect} / 10문제`;
+
+            let msg = "";
+            if (totalScore === 100) {
+                msg = "완벽합니다! 『한국사 뛰어넘기 5』 10장 '나라 밖에서 불꽃처럼 독립운동을 펼치다' 내용을 모두 정확히 이해하셨네요! 🎉";
+            } else if (totalScore >= 80) {
+                msg = "훌륭해요! 대한민국 임시 정부와 무장 독립 투쟁, 의열 투쟁의 역사를 잘 이해하고 있습니다. 틀린 문제만 가볍게 복습해 보세요! 👍";
+            } else if (totalScore >= 60) {
+                msg = "잘했어요! 아래 표시된 정답과 해설을 읽으며 헷갈렸던 개념을 다시 정리해 보세요. 😊";
+            } else {
+                msg = "끝까지 50문제를 모두 풀어낸 점이 멋집니다! 해설을 꼼꼼히 확인하고 한 번 더 도전해 보세요! 💪";
+            }
+            document.getElementById("resultSubtext").textContent = msg;
+
+            const resultCard = document.getElementById("resultCard");
+            resultCard.style.display = "block";
+            document.getElementById("submitBtn").style.display = "none";
+            document.getElementById("resetBtn").style.display = "block";
+
+            resultCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        function closeModal() {
+            document.getElementById("warningModal").style.display = "none";
+            if (firstUnansweredElement) {
+                firstUnansweredElement.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+        }
+
+        function resetQuiz() {
+            document.getElementById("resultCard").style.display = "none";
+            document.getElementById("submitBtn").style.display = "block";
+            document.getElementById("resetBtn").style.display = "none";
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        window.addEventListener("DOMContentLoaded", renderQuiz);
+    </script>
+</body>
+</html>

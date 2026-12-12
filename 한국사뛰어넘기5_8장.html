@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>한국사 뛰어넘기 5 - 8장 일제 강점기가 시작되다 퀴즈</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --primary-bg: #eff6ff;
+            --accent: #d97706;
+            --success: #16a34a;
+            --success-bg: #f0fdf4;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --text-main: #1f2937;
+            --text-sub: #4b5563;
+            --border: #e5e7eb;
+            --card-bg: #ffffff;
+            --bg-body: #f3f4f6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", "맑은 고딕", sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+
+        /* 상단 고정 진행률 바 */
+        .sticky-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 16px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .sticky-inner {
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        .progress-track {
+            flex: 1;
+            height: 10px;
+            background-color: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            border-radius: 999px;
+            transition: width 0.25s ease;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+
+        /* 헤더 카드 */
+        .header-card {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 28px 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 20px rgba(30, 58, 138, 0.15);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .header-card h1 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            word-break: keep-all;
+        }
+
+        .header-card p {
+            font-size: 0.95rem;
+            opacity: 0.92;
+            word-break: keep-all;
+        }
+
+        .info-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .info-pill {
+            background: rgba(15, 23, 42, 0.25);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* 섹션 구분 타이틀 */
+        .section-header {
+            background: #ffffff;
+            border-left: 6px solid var(--primary);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin: 28px 0 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .section-header.short-answer {
+            border-left-color: var(--accent);
+        }
+
+        .section-header h2 {
+            font-size: 1.25rem;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .section-header p {
+            font-size: 0.9rem;
+            color: var(--text-sub);
+        }
+
+        /* 문제 카드 */
+        .question-card {
+            background: var(--card-bg);
+            border: 2px solid transparent;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: border-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .question-card.unanswered-warning {
+            border-color: #f59e0b;
+            background-color: #fffbeb;
+        }
+
+        .question-card.correct {
+            border-color: var(--success);
+            background-color: var(--success-bg);
+        }
+
+        .question-card.incorrect {
+            border-color: var(--danger);
+            background-color: var(--danger-bg);
+        }
+
+        .q-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .q-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            height: 34px;
+            padding: 0 8px;
+            border-radius: 8px;
+            background: var(--primary-bg);
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.92rem;
+            flex-shrink: 0;
+        }
+
+        .short-answer-card .q-num {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .q-title {
+            font-size: 1.03rem;
+            font-weight: 700;
+            color: var(--text-main);
+            word-break: keep-all;
+            padding-top: 3px;
+        }
+
+        /* 객관식 보기 스타일 */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            background: #ffffff;
+            transition: all 0.15s ease;
+            font-size: 0.96rem;
+            word-break: keep-all;
+        }
+
+        .option-label:hover {
+            border-color: var(--primary-light);
+            background: var(--primary-bg);
+        }
+
+        .option-label input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .option-label.selected {
+            border-color: var(--primary);
+            background-color: var(--primary-bg);
+            font-weight: 600;
+        }
+
+        .option-label.correct-option {
+            border-color: var(--success);
+            background-color: #dcfce7;
+            font-weight: 700;
+            color: #14532d;
+        }
+
+        .option-label.wrong-option {
+            border-color: var(--danger);
+            background-color: #fee2e2;
+            color: #7f1d1d;
+            text-decoration: line-through;
+        }
+
+        /* 단답형 주관식 입력창 */
+        .short-input-wrap {
+            margin-top: 6px;
+        }
+
+        .short-input {
+            width: 100%;
+            padding: 13px 16px;
+            font-size: 1rem;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #ffffff;
+        }
+
+        .short-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+        }
+
+        /* 채점 피드백 박스 */
+        .feedback-box {
+            display: none;
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .feedback-status {
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .feedback-status.pass {
+            color: var(--success);
+        }
+
+        .feedback-status.fail {
+            color: var(--danger);
+        }
+
+        .short-answer-reveal {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: #fef3c7;
+            color: #92400e;
+            font-weight: 700;
+        }
+
+        /* 하단 버튼 및 결과 영역 */
+        .action-area {
+            margin-top: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px 24px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #ffffff;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.99);
+        }
+
+        .btn-reset {
+            width: 100%;
+            padding: 14px 24px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            background: #e2e8f0;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            display: none;
+        }
+
+        /* 결과 성적표 카드 */
+        .result-card {
+            display: none;
+            background: #ffffff;
+            border: 3px solid var(--primary);
+            border-radius: 16px;
+            padding: 28px 20px;
+            margin-top: 24px;
+            text-align: center;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+        }
+
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: var(--primary-bg);
+            border: 6px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+
+        .score-number {
+            font-size: 2.3rem;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1.1;
+        }
+
+        .score-unit {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            font-weight: 700;
+        }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .stat-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 8px;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            margin-bottom: 4px;
+        }
+
+        .stat-value {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        /* 모달 알림창 */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 16px;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            border-radius: 16px;
+            max-width: 420px;
+            width: 100%;
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            animation: popIn 0.2s ease-out;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.92); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-icon {
+            font-size: 2.4rem;
+            margin-bottom: 8px;
+        }
+
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--danger);
+            margin-bottom: 8px;
+        }
+
+        .modal-desc {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            margin-bottom: 18px;
+            word-break: keep-all;
+        }
+
+        .modal-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            .header-card {
+                padding: 22px 18px;
+            }
+            .header-card h1 {
+                font-size: 1.35rem;
+            }
+            .question-card {
+                padding: 16px;
+            }
+            .q-title {
+                font-size: 0.98rem;
+            }
+            .option-label {
+                padding: 11px 12px;
+                font-size: 0.92rem;
+            }
+            .result-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 상단 고정 진행 상태바 -->
+    <div class="sticky-bar">
+        <div class="sticky-inner">
+            <span class="progress-text" id="progressText">진행률: 0 / 50 (0%)</span>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 헤더 -->
+        <div class="header-card">
+            <span class="badge">한국사 뛰어넘기 5 (스푼북) · 제8장</span>
+            <h1>8. 일제 강점기가 시작되다</h1>
+            <p>본문과 연표, 세계 역사와 우리(제1차 세계 대전과 대한 광복군 정부 수립), 만화로 보는 역사(소리 없이 강했던 비밀 결사) 내용을 바탕으로 구성된 50문항 종합 퀴즈입니다. 모든 문제를 다 풀어야 채점이 진행됩니다.</p>
+            <div class="info-pills">
+                <span class="info-pill">객관식 40문항 (80점)</span>
+                <span class="info-pill">단답형 주관식 10문항 (20점)</span>
+                <span class="info-pill">총 50문항 · 100점 만점 (문항당 2점)</span>
+            </div>
+        </div>
+
+        <!-- 성적 결과 카드 (채점 후 상단에 표시) -->
+        <div class="result-card" id="resultCard">
+            <div class="score-circle">
+                <span class="score-number" id="finalScore">0</span>
+                <span class="score-unit">/ 100점</span>
+            </div>
+            <h2 id="resultHeadline" style="margin-bottom: 6px; font-size: 1.35rem;">채점 완료!</h2>
+            <p id="resultSubtext" style="color: var(--text-sub); font-size: 0.95rem;"></p>
+            <div class="result-stats">
+                <div class="stat-box">
+                    <div class="stat-label">전체 맞은 문제 수</div>
+                    <div class="stat-value" id="totalCorrectStat">0 / 50</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">객관식 정답 수</div>
+                    <div class="stat-value" id="mcCorrectStat">0 / 40</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">단답형 정답 수</div>
+                    <div class="stat-value" id="saCorrectStat">0 / 10</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1부: 객관식 40문항 -->
+        <div class="section-header">
+            <h2>[1부] 객관식 40문항 (1번 ~ 40번)</h2>
+            <p>각 문제에서 가장 알맞은 보기를 하나씩 골라 주세요. (문항당 2점)</p>
+        </div>
+        <div id="mcContainer"></div>
+
+        <!-- 2부: 단답형 주관식 10문항 -->
+        <div class="section-header short-answer">
+            <h2>[2부] 단답형 주관식 10문항 (41번 ~ 50번)</h2>
+            <p>빈칸에 알맞은 정답을 직접 입력해 주세요. 채점 시 정답과 해설이 함께 표시됩니다. (문항당 2점)</p>
+        </div>
+        <div id="saContainer"></div>
+
+        <!-- 하단 제출 버튼 -->
+        <div class="action-area">
+            <button type="button" class="btn-submit" id="submitBtn" onclick="gradeQuiz()">채점하기 (50문항 완료 후 클릭)</button>
+            <button type="button" class="btn-reset" id="resetBtn" onclick="resetQuiz()">다시 풀기</button>
+        </div>
+    </div>
+
+    <!-- 미완료 문항 안내 모달 -->
+    <div class="modal-overlay" id="warningModal">
+        <div class="modal-box">
+            <div class="modal-icon">⚠️</div>
+            <div class="modal-title">문제를 모두 풀어 주세요!</div>
+            <div class="modal-desc" id="modalMessage">아직 풀지 않은 문제가 있습니다. 모든 문제를 다 풀어야 채점할 수 있습니다.</div>
+            <button type="button" class="modal-btn" onclick="closeModal()">미완료 문제로 이동하기</button>
+        </div>
+    </div>
+
+    <script>
+        // 1부: 객관식 40문제 데이터 (단답형 10문제와 중복되지 않음)
+        const mcQuestions = [
+            {
+                q: "[연표] 1866년, 1876년, 1882년에 일어난 역사적 사건이 연도 순서대로 바르게 연결된 것은 무엇인가요?",
+                options: [
+                    "병인양요 - 강화도 조약 - 임오군란",
+                    "임오군란 - 병인양요 - 강화도 조약",
+                    "강화도 조약 - 임오군란 - 병인양요",
+                    "신미양요 - 갑신정변 - 동학 농민 운동"
+                ],
+                answer: 0,
+                exp: "연표에서 1866년 병인양요, 1876년 강화도 조약, 1882년 임오군란 순서로 일어났음을 확인할 수 있습니다."
+            },
+            {
+                q: "[연표] 1887년, 1894년, 1895년에 있었던 역사적 사건이 연도 순서대로 바르게 나열된 것은 무엇인가요?",
+                options: [
+                    "경복궁에 전기가 들어오다 - 동학 농민 운동이 일어나다 - 단발령이 내려지다",
+                    "동학 농민 운동이 일어나다 - 경복궁에 전기가 들어오다 - 단발령이 내려지다",
+                    "단발령이 내려지다 - 동학 농민 운동이 일어나다 - 경복궁에 전기가 들어오다",
+                    "경복궁에 전기가 들어오다 - 단발령이 내려지다 - 동학 농민 운동이 일어나다"
+                ],
+                answer: 0,
+                exp: "1887년 경복궁에 전기 도입, 1894년 동학 농민 운동, 1895년 단발령 순서로 일어났습니다."
+            },
+            {
+                q: "[연표] 1905년에 맺어진 조약과, 8장 도입부 연표에 붉은 글씨로 강조된 1910년의 조약이 바르게 짝지어진 것은 무엇인가요?",
+                options: [
+                    "을사늑약 - 한·일 병합 조약",
+                    "강화도 조약 - 을사늑약",
+                    "한·일 병합 조약 - 을사늑약",
+                    "제물포 조약 - 한·일 병합 조약"
+                ],
+                answer: 0,
+                exp: "1905년에 을사늑약이 맺어졌고, 8장 연표에 붉은 글씨로 강조된 1910년에 한·일 병합 조약이 있었습니다."
+            },
+            {
+                q: "[연표] 1919년에 일어난 독립운동과 1932년에 의거를 일으킨 인물이 바르게 연결된 것은 무엇인가요?",
+                options: [
+                    "3·1 운동 - 윤봉길 의사",
+                    "동학 농민 운동 - 안중근 의사",
+                    "3·1 운동 - 박상진 의사",
+                    "우창 봉기 - 윤봉길 의사"
+                ],
+                answer: 0,
+                exp: "연표에서 1919년에 3·1 운동이 일어났고, 1932년에 윤봉길 의사 의거가 있었음을 확인할 수 있습니다."
+            },
+            {
+                q: "일제가 1910년 국권을 강탈한 뒤 우리나라를 통치한 세 단계의 변화 순서로 바르게 나열된 것은 무엇인가요?",
+                options: [
+                    "무단 통치 → 문화 통치 → 민족 말살 정책",
+                    "문화 통치 → 무단 통치 → 민족 말살 정책",
+                    "민족 말살 정책 → 문화 통치 → 무단 통치",
+                    "무단 통치 → 민족 말살 정책 → 문화 통치"
+                ],
+                answer: 0,
+                exp: "일제는 처음에 무력으로 강력하게 통치(무단 통치)했고, 3·1 운동 이후 문화 통치(민족 분열)를 내세웠으며, 1937년 중·일 전쟁 이후에는 민족 말살 정책을 폈습니다."
+            },
+            {
+                q: "1910년 8월 29일 일제가 대한 제국을 일본에 합친다며 강요하여 우리의 국권을 완전히 강탈한 조약의 이름은 무엇인가요?",
+                options: [
+                    "한·일 병합 조약",
+                    "한·일 의정서",
+                    "강화도 조약",
+                    "시모노세키 조약"
+                ],
+                answer: 0,
+                exp: "일제는 1910년 대한 제국을 일본에 합친다는 '한·일 병합 조약'을 강요하여 우리의 국권을 강탈했습니다."
+            },
+            {
+                q: "1910년대 일제가 총독을 파견해 행정권·사법권·군사권을 모두 쥐고 헌병 경찰을 동원하여 폭압적으로 나라를 다스린 통치 방식을 무엇이라고 불렀나요?",
+                options: [
+                    "무단 통치(헌병 경찰 통치)",
+                    "문화 통치(보통 경찰 통치)",
+                    "위정척사 통치",
+                    "자유 방임 통치"
+                ],
+                answer: 0,
+                exp: "헌병 경찰을 동원하여 무력으로 강력하게 탄압한 1910년대의 통치를 '무단 통치' 또는 '헌병 경찰 통치'라고 합니다."
+            },
+            {
+                q: "1910년대 무단 통치 시기에 한국인들이 겪어야 했던 정치적·언론적 탄압의 모습으로 옳지 않은 것은 무엇인가요?",
+                options: [
+                    "한국인의 모든 정치 활동이 금지되어 집회를 열거나 단체를 만들 수 없었다.",
+                    "비밀리에 활동했던 신민회까지도 해산되었다.",
+                    "황성신문과 대한매일신보 등 민족 신문의 발행이 금지되었다.",
+                    "한글로 된 신문을 누구나 자유롭게 창간하고 정치 집회를 열 수 있었다."
+                ],
+                answer: 3,
+                exp: "무단 통치 시기에는 모든 정치 활동과 집회·단체 결성이 금지되었고, 황성신문·대한매일신보 등 민족 신문도 발행이 금지되었습니다."
+            },
+            {
+                q: "1910년대 무단 통치 시기의 공포스러운 사회 분위기를 잘 보여 주는 '학교 교실의 모습'으로 옳은 것은 무엇인가요?",
+                options: [
+                    "교원이라고 불린 교사들이 제복을 입고 칼을 차고 교실에 들어와 수업해야 했다.",
+                    "교사들이 모두 한복을 입고 학생들에게 우리 역사를 가르쳤다.",
+                    "교사 없이 학생들이 스스로 모여서 토론회만 열었다.",
+                    "서양 선교사들만 교실에서 영어와 수학을 가르쳤다."
+                ],
+                answer: 0,
+                exp: "무단 통치 시기에는 교원이라고 불린 교사들조차 제복을 입고 칼을 차고 수업을 하며 공포 분위기를 조성했습니다."
+            },
+            {
+                q: "일제가 국권을 빼앗은 직후 실시한 '토지 조사 사업'의 결과로 수많은 한국 농민들이 하루아침에 일본인 지주 밑의 소작농이 되어 버린 까닭은 무엇인가요?",
+                options: [
+                    "농민들에게 자기가 가진 땅을 신고하도록 한 뒤, 신고가 안 된 토지와 국유지, 마을 공유지를 몰수해 한국으로 이주한 일본인에게 헐값에 팔아넘겼기 때문에",
+                    "농민들에게 땅을 모두 공짜로 나누어 주었으나 농민들이 스스로 땅을 팔았기 때문에",
+                    "홍수로 전국의 논밭이 모두 바다에 잠겨 버렸기 때문에",
+                    "모든 땅을 농민들이 공동으로 소유하는 공동 농장으로 바꾸었기 때문에"
+                ],
+                answer: 0,
+                exp: "일제는 신고가 안 된 토지와 나라에 속한 토지, 마을 공유지를 몰수해 일본인에게 헐값에 팔아넘겼고, 이로 인해 농민들은 하루아침에 소작농으로 전락했습니다."
+            },
+            {
+                q: "1908년 일본이 한국의 경제를 착취하기 위해 세운 '동양 척식 주식회사'가 한국에서 벌인 대표적인 수탈 행위는 무엇인가요?",
+                options: [
+                    "강제로 빼앗거나 사들인 토지를 높은 소작료를 매겨 한국인에게 빌려주고, 이렇게 착취한 양곡들을 모두 일본으로 빼돌렸다.",
+                    "가난한 한국 농민들에게 낮은 이자로 돈을 빌려주고 농기구를 무료로 나누어 주었다.",
+                    "한국의 민족 기업들이 성장할 수 있도록 자금을 투자해 주었다.",
+                    "한국의 전통 문화재를 보호하고 박물관을 세우는 일을 맡았다."
+                ],
+                answer: 0,
+                exp: "동양 척식 주식회사는 토지 조사 사업 등으로 빼앗거나 사들인 토지에 높은 소작료를 매겨 한국인에게 빌려주고 착취한 양곡을 일본으로 가져갔습니다."
+            },
+            {
+                q: "무단 통치 시기 일제가 우리나라의 지하자원, 삼림 자원, 어업 자원 등을 약탈해 간 뒤 취한 식민지 경제 구조로 옳은 것은 무엇인가요?",
+                options: [
+                    "우리나라에서 약탈한 자원으로 만든 상품을 다시 우리에게 팔아 이익을 남겼고, 반대로 우리나라의 산업은 발전하지 못하도록 철저히 짓밟았다.",
+                    "우리나라에 대규모 자동차 공장을 세워 한국 기업들이 세계로 수출하도록 도왔다.",
+                    "약탈한 자원의 값어치만큼 한국 농민들에게 매달 현금으로 보상해 주었다.",
+                    "삼림과 어업 자원을 보호하기 위해 나무를 베거나 물고기를 잡지 못하게 했다."
+                ],
+                answer: 0,
+                exp: "약탈한 자원은 일본 성장의 밑거름이 되었고, 일제는 우리 자원으로 만든 상품을 우리에게 팔아 이익을 남기면서 우리나라의 산업 발전은 철저히 막았습니다."
+            },
+            {
+                q: "일제가 강압적인 무단 통치만으로는 한민족을 지배하기 어렵다는 것을 깨닫고 겉으로 통치 방식을 바꾸게 된 결정적인 계기는 무엇이었나요?",
+                options: [
+                    "1919년 일제 강점기 최대 규모의 독립 만세 시위인 3·1 운동이 일어났기 때문에",
+                    "1910년 한·일 병합 조약이 순조롭게 체결되었기 때문에",
+                    "1937년 중·일 전쟁에서 일본이 승리했기 때문에",
+                    "1941년 태평양 전쟁이 시작되었기 때문에"
+                ],
+                answer: 0,
+                exp: "1919년 3·1 운동이라는 거센 민족적 저항에 부딪히자, 일제는 무단 통치로는 지배가 어렵다고 판단해 통치 방식을 바꾸었습니다."
+            },
+            {
+                q: "1919년 이후 일제가 내세운 '문화 통치'의 본질에 대해 본문 109쪽에서 비유한 표현과 실제 의도로 옳은 것은 무엇인가요?",
+                options: [
+                    "겉으로는 토끼처럼 온화한 듯 보였지만 안으로는 토끼의 탈을 쓴 늑대처럼 교활함을 품고 있었으며, 실제로는 조선인들을 이간질시켜 민족 분열을 조장했다.",
+                    "조선의 전통문화를 진심으로 존중하여 한국인들에게 완전한 자치권을 돌려주려는 정책이었다.",
+                    "군대와 경찰을 한반도에서 완전히 철수시키고 평화적으로 공존하려는 정책이었다.",
+                    "한국의 민족 산업을 키우기 위해 일본 기업들을 모두 철수시키는 정책이었다."
+                ],
+                answer: 0,
+                exp: "문화 통치는 겉으로만 한민족의 문화와 관습을 존중하는 척했을 뿐, 실제로는 조선인들을 이간질시키는 교활한 민족 분열 통치였습니다."
+            },
+            {
+                q: "1920년대 문화 통치 시기에 일제가 한국인들을 회유하기 위해 겉으로 내세운 정책들로 옳지 않은 것은 무엇인가요?",
+                options: [
+                    "조선 총독 자리에 군인이 아닌 일반인도 임명될 수 있다고 선전했다.",
+                    "이전의 헌병 경찰제 대신 일반인이 경찰을 맡는 보통 경찰제를 도입했다.",
+                    "조선인에게도 교육의 기회를 늘려 주겠다고 회유하고 출판과 집회의 자유를 일부 허락했다.",
+                    "대한 제국 황실을 복원하여 고종에게 다시 나라의 주권을 돌려주겠다고 약속했다."
+                ],
+                answer: 3,
+                exp: "일제는 문관 총독 임명 가능 선전, 보통 경찰제 도입, 교육 기회 확대 회유, 출판·집회 자유 일부 허용 등을 내세웠으나 실상은 기만적이었습니다."
+            },
+            {
+                q: "문화 통치 시기 일제가 금지되었던 출판의 자유를 일부 허락하면서 1920년 새롭게 창간된 한글 신문 두 가지는 무엇인가요?",
+                options: [
+                    "동아일보, 조선일보",
+                    "독립신문, 황성신문",
+                    "대한매일신보, 만국 평화 회의보",
+                    "한성순보, 제국신문"
+                ],
+                answer: 0,
+                exp: "문화 통치 시기 한글 신문 창간이 일부 허락되면서 동아일보, 조선일보 등이 창간되었습니다."
+            },
+            {
+                q: "문화 통치 시기에 일제가 우리 민족을 분열시키고 같은 민족을 감시·고발하게 만들기 위해 사회 각 분야에서 길러 낸 세력은 누구였나요?",
+                options: [
+                    "친일파",
+                    "의병장",
+                    "독립군",
+                    "화전민"
+                ],
+                answer: 0,
+                exp: "일제는 우리 민족을 분열시키기 위해 사회 각 분야에서 일본 말을 잘 듣는 친일파를 길러 내어 같은 민족을 감시하고 고발하게 했습니다."
+            },
+            {
+                q: "제1차 세계 대전이 끝난 뒤 일본에서 식량이 몹시 부족해져 한반도에서 쌀을 수탈하게 된 배경은 무엇이었나요?",
+                options: [
+                    "일본에서 공업이 더욱 발달하고 도시 인구가 급격히 늘었기 때문에",
+                    "일본 전역에 10년 동안 비가 오지 않아 논밭이 모두 사막이 되었기 때문에",
+                    "일본 사람들이 쌀농사를 짓는 법을 잊어버렸기 때문에",
+                    "미국과 영국이 일본에 식량을 보내 달라고 강요했기 때문에"
+                ],
+                answer: 0,
+                exp: "제1차 세계 대전 후 일본은 공업이 더욱 발달하고 도시 인구가 급격히 늘면서 식량이 몹시 부족해지자 한반도에서 쌀을 수탈하려 했습니다."
+            },
+            {
+                q: "1920년대 일제가 한반도에서 쌀 생산량을 늘려 일본으로 가져가는 과정에서 한국 농민들과 농토가 겪은 피해로 옳은 것은 무엇인가요?",
+                options: [
+                    "농민들은 품종을 개량하고 수리 시설을 갖추느라 빚에 허덕였고, 땅에 무리하게 비료를 쏟아부은 탓에 토질이 나빠졌다.",
+                    "쌀 생산량이 늘어나 농민들이 쌀을 배불리 먹고 큰 부자가 되었다.",
+                    "일본이 수리 시설 비용과 비료 값을 모두 무료로 대 주어 빚이 사라졌다.",
+                    "쌀 대신 고구마와 감자만 심게 하여 땅이 더욱 기름져졌다."
+                ],
+                answer: 0,
+                exp: "농민들은 품종 개량과 수리 조합비 부담으로 빚에 허덕였고, 무리하게 비료를 쏟아부어 토질마저 나빠졌으며 늘어난 양보다 더 많은 쌀을 빼앗겼습니다."
+            },
+            {
+                q: "1920년대 쌀이 무리하게 일본으로 수출되면서 국내에 식량이 부족해지고 살기가 고단해지자 고향을 떠난 많은 농민들이 선택한 삶은 무엇이었나요?",
+                options: [
+                    "산속으로 들어가 화전민이 되기도 하고, 멀리 간도나 만주로 이주했다.",
+                    "모두 도시에 들어가 대기업 사장이 되거나 공무원이 되었다.",
+                    "유럽과 미국으로 건너가 큰 농장을 사들여 정착했다.",
+                    "바닷가에 모여 대규모 어선을 만들어 원양 어업을 시작했다."
+                ],
+                answer: 0,
+                exp: "삶이 극도로 어려워진 많은 농민들이 고향을 떠나 산속에서 화전민이 되거나, 멀리 낯선 타국인 간도나 만주로 이주했습니다."
+            },
+            {
+                q: "일제가 우리 민족을 남의 나라 전쟁터에 무지막지하게 몰아넣었던 1937년과 1941년의 두 침략 전쟁이 바르게 연결된 것은 무엇인가요?",
+                options: [
+                    "1937년 중·일 전쟁 / 1941년 미국의 진주만을 기습 공격해 일으킨 태평양 전쟁",
+                    "1937년 청·일 전쟁 / 1941년 러·일 전쟁",
+                    "1937년 아편 전쟁 / 1941년 남북 전쟁",
+                    "1937년 제1차 세계 대전 / 1941년 3·1 운동"
+                ],
+                answer: 0,
+                exp: "일제는 1937년 중·일 전쟁을 일으킨 데 이어 1941년 미국의 진주만을 기습 공격해 태평양 전쟁을 일으켰습니다."
+            },
+            {
+                q: "1938년 이후 민족 말살 정책 시기에 일제가 우리 민족을 전쟁터로 몰아넣고 정신을 지배하기 위해 거짓으로 가르친 주장은 무엇이었나요?",
+                options: [
+                    "“일본인과 조선인은 조상이 같다. 그러니 일본인과 조선인은 한 몸이자, 일본 국왕의 영예로운 국민이다.”",
+                    "“조선인은 일본인과 완전히 다른 민족이므로 각자 독립 국가를 세워야 한다.”",
+                    "“한민족은 5천 년의 찬란한 역사를 가진 자주 민족이다.”",
+                    "“모든 전쟁은 나쁜 것이므로 평화를 지키기 위해 군대를 없애야 한다.”"
+                ],
+                answer: 0,
+                exp: "일제는 '일본인과 조선인은 조상이 같고 한 몸(내선일체)이며 일본 국왕의 국민'이라는 거짓된 정보를 진실인 양 주입했습니다."
+            },
+            {
+                q: "민족 말살 정책 시기 일제가 우리말과 우리 역사를 없애기 위해 저지른 탄압 행위로 옳지 않은 것은 무엇인가요?",
+                options: [
+                    "우리말을 절대 쓰지 못하게 하고 일본어만 쓰게 했으며, 조선말을 쓴 학생에게 벌을 주었다.",
+                    "한민족의 역사 교육을 금지시켰다.",
+                    "한글로 간행되던 신문을 폐간시키고, 역사를 연구하는 단체를 해산시켰으며 우리글 연구 학자들을 옥에 가두었다.",
+                    "학교마다 한글 연구반을 만들어 우리말 사전을 편찬하도록 장려했다."
+                ],
+                answer: 3,
+                exp: "일제는 우리말 사용과 한국사 교육을 금지하고 한글 신문을 폐간시켰으며, 역사·국어 연구 단체를 해산하고 학자들을 투옥했습니다."
+            },
+            {
+                q: "민족 말살 정책 시기 일제가 우리 민족의 얼과 혼을 빼앗기 위해 강요한 종교적 행위는 무엇이었나요?",
+                options: [
+                    "강제로 일본인이 믿는 신에 참배하게 했다(신사 참배).",
+                    "모든 백성에게 천주교 성당에 다니도록 강요했다.",
+                    "전국의 절을 늘리고 불교를 국교로 삼도록 했다.",
+                    "단군에게 제사를 지내는 의식을 매일 치르게 했다."
+                ],
+                answer: 0,
+                exp: "일제는 강제로 일본인이 믿는 신(신사)에 참배하게 하며 민족정신을 말살하려 했습니다."
+            },
+            {
+                q: "일제의 침략 전쟁이 확대되면서 우리나라는 어떤 기지로 변해 갔으며, 특히 한반도 북부 지방에 세워진 시설은 무엇이었나요?",
+                options: [
+                    "전쟁 물자를 대 주는 병참 기지로 변해 갔고, 북부 지방에는 전쟁 물자를 생산하는 군수 공장이 세워졌다.",
+                    "세계 평화를 논의하는 외교 중심지로 변했고, 북부 지방에는 대학교가 세워졌다.",
+                    "농산물만 수출하는 농업 기지로 변했고, 북부 지방에는 과수원만 들어섰다.",
+                    "서양 관광객들을 위한 휴양지로 변했고, 북부 지방에는 호텔이 세워졌다."
+                ],
+                answer: 0,
+                exp: "우리나라는 일제의 침략 전쟁에 물자를 대 주는 '병참 기지'로 변했고, 자원이 풍부한 북부 지방에는 군수 공장이 세워졌습니다."
+            },
+            {
+                q: "침략 전쟁 시기 일제가 철·석탄·텅스텐 등 지하자원을 쓸어 가는 것도 모자라, 비행기 연료로 쓰기 위해 어린 학생들까지 동원하여 채취하게 한 것은 무엇이었나요?",
+                options: [
+                    "송진",
+                    "석유",
+                    "참기름",
+                    "인삼"
+                ],
+                answer: 0,
+                exp: "일제는 비행기 연료로 쓸 '송진'을 뽑기 위해 어린 학생들까지 동원했고, 농촌 학생들은 가마니 짜기 등에도 강제로 동원되었습니다."
+            },
+            {
+                q: "일제가 침략 전쟁에 한국 여성들까지 강제로 동원했을 때, 군수 공장에서 고된 노동을 시키기 위해 붙인 이름과 전쟁터로 끌고 가 일본군의 성 노예로 삼은 여성들을 부르는 명칭이 바르게 연결된 것은 무엇인가요?",
+                options: [
+                    "군수 공장 강제 노동: 근로 정신대 / 전쟁터 성 노예 피해자: 일본군 위안부",
+                    "군수 공장 강제 노동: 모던 걸 / 전쟁터 성 노예 피해자: 신여성",
+                    "군수 공장 강제 노동: 찬양회 / 전쟁터 성 노예 피해자: 근로 정신대",
+                    "군수 공장 강제 노동: 화전민 / 전쟁터 성 노예 피해자: 애국 부인회"
+                ],
+                answer: 0,
+                exp: "일본은 한국 여성들을 '근로 정신대'라는 이름으로 끌고 가 군수 공장에서 고된 노동을 시켰고, 어떤 여성들은 전쟁터로 보내 '일본군 위안부'로 삼아 갖은 수모와 고통을 겪게 했습니다."
+            },
+            {
+                q: "일제 강점기에 부산항·원산항 같은 개항장이나 교통 중심지에 철도·통신 등 근대 시설이 들어서 도시가 성장하게 된 진짜 목적은 무엇이었나요?",
+                options: [
+                    "일제가 좀 더 효율적으로, 더 많이, 더 빨리 한국의 자원과 노동력을 빼내 가기 위해서",
+                    "한국인들의 생활을 서양처럼 편리하고 풍요롭게 만들어 주기 위해서",
+                    "조선 왕실의 요청을 받아들여 관광 산업을 발전시키기 위해서",
+                    "한국 기업들이 세계로 상품을 수출할 수 있도록 돕기 위해서"
+                ],
+                answer: 0,
+                exp: "교통과 통신, 근대 시설들은 한국인을 위한 것이 아니라 일제가 한국의 자원과 노동력을 더 효율적이고 빠르게 빼내 가기 위해 갖춘 시설이었습니다."
+            },
+            {
+                q: "일제 강점기 도시에 상수도와 전기 등 공공시설이 생기면서, 요즘 집들처럼 식당과 목욕탕이 있어 생활하기 편리한 형태로 새롭게 등장한 주택을 무엇이라고 불렀나요?",
+                options: [
+                    "문화 주택",
+                    "초가집",
+                    "기와집",
+                    "아파트"
+                ],
+                answer: 0,
+                exp: "일제 강점기 도시에는 식당과 목욕탕이 갖추어져 생활하기 편리한 '문화 주택'이 등장했습니다."
+            },
+            {
+                q: "일제 강점기 도시 중심가에 백화점·영화관·다방·카페 등이 들어서며 대중문화가 퍼져 나갈 때, '대중가요'의 유행을 이끈 매체와 '서양 문화를 전파해 새로운 유행'을 일으킨 매체가 바르게 연결된 것은 무엇인가요?",
+                options: [
+                    "대중가요 유행: 라디오 방송과 축음기 / 서양 문화와 새 유행 전파: 영화",
+                    "대중가요 유행: 전신과 전화 / 서양 문화와 새 유행 전파: 만화책",
+                    "대중가요 유행: 텔레비전 / 서양 문화와 새 유행 전파: 인터넷",
+                    "대중가요 유행: 판소리 공연 / 서양 문화와 새 유행 전파: 탈춤"
+                ],
+                answer: 0,
+                exp: "라디오 방송과 축음기의 보급으로 대중가요가 유행했고, 특히 영화는 사람들 사이에 서양 문화를 전파해 새로운 유행을 일으켰습니다."
+            },
+            {
+                q: "1930년대 영화 속의 옷차림을 그대로 흉내 내어 거리를 활보하고 다녔던 '모던 보이'와 '모던 걸'의 대표적인 옷차림이 바르게 연결된 것은 무엇인가요?",
+                options: [
+                    "모던 보이: 나팔바지에 중절모 / 모던 걸: 단발머리에 양장",
+                    "모던 보이: 도포에 갓 / 모던 걸: 쓰개치마에 장옷",
+                    "모던 보이: 군복에 긴 칼 / 모던 걸: 흰 저고리에 검정 치마",
+                    "모던 보이: 한복 바지에 짚신 / 모던 걸: 쪽진 머리에 비녀"
+                ],
+                answer: 0,
+                exp: "1930년대 거리를 활보한 모던 보이는 나팔바지에 중절모를 쓰고, 모던 걸은 단발머리에 양장을 입고 다녔습니다."
+            },
+            {
+                q: "일제 강점기 도시 내부에서 일본인이 사는 지역과 한국인이 사는 지역 사이에 나타난 차이로 옳은 것은 무엇인가요?",
+                options: [
+                    "두 지역이 따로 나뉘어 있어 일본인 거주 지역에는 근대 시설이 잘 갖춰져 있었지만, 한국인 거주 지역은 매우 열악하여 상하수도 시설이 별로 없었다.",
+                    "일본인과 한국인이 차별 없이 한 동네에 섞여 살며 똑같은 상하수도 시설을 누렸다.",
+                    "한국인이 사는 지역에 백화점과 상하수도 시설이 먼저 설치되었고, 일본인 지역은 열악했다.",
+                    "도시 안에는 일본인만 살 수 있었고 한국인은 한 명도 살지 못했다."
+                ],
+                answer: 0,
+                exp: "일본인 거주 지역에는 비교적 근대 시설이 잘 갖춰져 있었으나, 한국인 거주 지역은 매우 열악하여 상하수도 시설이 별로 없었습니다."
+            },
+            {
+                q: "일제가 우리 민족의 '독립에 대한 의지를 꺾고자' 일부러 퍼뜨려 우리 생활 속에 자리 잡게 된 건전하지 않은 대중문화는 무엇이었나요?",
+                options: [
+                    "화투나 경마 같은 도박과 술집 문화",
+                    "씨름과 줄타기 같은 전통 민속놀이",
+                    "서당과 야학에서 글을 배우는 공부 모임",
+                    "독립신문과 역사책을 읽는 독서 토론회"
+                ],
+                answer: 0,
+                exp: "일제는 한국인의 독립 의지를 꺾고 현실을 잊게 하려고 화투나 경마 같은 도박과 술집 문화 등 퇴폐적인 대중문화를 퍼뜨렸습니다."
+            },
+            {
+                q: "[세계 역사와 우리] 1914년 6월 '제1차 세계 대전'이 시작된 직접적인 계기와, 전쟁에서 맞서 싸운 '동맹국'과 '연합국'의 구성이 바르게 짝지어진 것은 무엇인가요?",
+                options: [
+                    "세르비아의 한 청년이 오스트리아 황태자 부부를 암살함 / 동맹국: 오스트리아·독일·불가리아, 연합국: 세르비아·러시아·프랑스·영국·일본·중국",
+                    "독일이 미국의 진주만을 기습 공격함 / 동맹국: 미국·영국·프랑스, 연합국: 독일·일본·이탈리아",
+                    "러시아가 영국의 배를 침몰시킴 / 동맹국: 러시아·일본·중국, 연합국: 오스트리아·독일·세르비아",
+                    "프랑스가 오스트리아에 선전 포고를 함 / 동맹국: 프랑스·영국·미국, 연합국: 독일·오스트리아·러시아"
+                ],
+                answer: 0,
+                exp: "1914년 6월 세르비아 청년의 오스트리아 황태자 부부 암살로 전쟁이 시작되었고, 오스트리아·독일·불가리아(동맹국)와 세르비아·러시아·프랑스·영국·일본·중국(연합국)이 싸웠습니다."
+            },
+            {
+                q: "[세계 역사와 우리] 제1차 세계 대전 중 미국이 연합국에 합세하여 전쟁에 뛰어들게 된 계기와, 이 전쟁에서 승전국이 된 일본이 이후 차례로 일으킨 전쟁들의 연도가 바르게 연결된 것은 무엇인가요?",
+                options: [
+                    "독일의 어뢰에 미국인들이 많이 탄 배가 침몰함 / 만주 사변(1931), 중·일 전쟁(1937), 태평양 전쟁(1941)",
+                    "일본이 미국 배를 공격함 / 만주 사변(1914), 중·일 전쟁(1919), 태평양 전쟁(1932)",
+                    "오스트리아가 미국 수도에 폭탄을 떨어뜨림 / 청·일 전쟁(1914), 러·일 전쟁(1931)",
+                    "불가리아가 미국 상선을 나포함 / 아편 전쟁(1931), 태평양 전쟁(1945)"
+                ],
+                answer: 0,
+                exp: "독일의 어뢰에 미국인이 많이 탄 배가 침몰하자 미국이 연합국으로 참전해 승리를 이끌었고, 승전국이 된 일본은 만주 사변(1931), 중·일 전쟁(1937), 태평양 전쟁(1941)을 일으켰습니다."
+            },
+            {
+                q: "[세계 역사와 우리] 제1차 세계 대전이 일어나던 1914년, 헤이그 특사였던 이상설 선생이 블라디보스토크에 세워 정통령이 된 단체와, 이 단체가 1914년 9월 해산된 까닭은 무엇인가요?",
+                options: [
+                    "대한 광복군 정부 / 제1차 세계 대전 때 일본과 같은 편(연합국)이었던 러시아가 대한 광복군 정부를 탄압했기 때문에",
+                    "대한민국 임시 정부 / 청나라 군대가 블라디보스토크를 점령했기 때문에",
+                    "신민회 / 미국 정부가 독립운동을 반대했기 때문에",
+                    "독립 협회 / 독일 군대가 연해주로 쳐들어왔기 때문에"
+                ],
+                answer: 0,
+                exp: "이상설 선생은 1914년 블라디보스토크에서 '대한 광복군 정부'를 세워 정통령이 되었으나, 제1차 세계 대전에서 일본과 같은 연합국 편이었던 러시아의 탄압으로 1914년 9월 해산되었습니다."
+            },
+            {
+                q: "[만화로 보는 역사] 무단 통치 시기 일제가 비밀 결사인 '신민회'를 해산시키려고 조작한 사건은, 안중근의 사촌동생인 누가 어느 총독을 암살하려 했다는 혐의를 씌운 사건이었나요?",
+                options: [
+                    "안명근이 데라우치 총독을 암살하려 했다고 조작한 사건(안명근 사건)",
+                    "이재명이 이토 히로부미를 암살하려 했다고 조작한 사건",
+                    "박상진이 사이토 총독을 암살하려 했다고 조작한 사건",
+                    "김좌진이 위안스카이를 암살하려 했다고 조작한 사건"
+                ],
+                answer: 0,
+                exp: "일제는 신민회를 해산시키려고 안중근의 사촌동생 '안명근'이 '데라우치 총독'을 암살하려 했다는 사건을 조작했습니다."
+            },
+            {
+                q: "[만화로 보는 역사] 1911년 일제가 안명근 사건의 배후를 조사한다며 민족 지사 600명을 붙잡아 조사한 끝에 억지로 몇 명을 기소하여 감옥에 집어넣으면서 결국 신민회가 해산되었나요?",
+                options: [
+                    "105명",
+                    "15명",
+                    "50명",
+                    "600명 전원"
+                ],
+                answer: 0,
+                exp: "일제는 600명을 붙잡아 조사한 뒤 1911년 억지로 105명을 기소하여 감옥에 집어넣었고(105인 사건), 이를 계기로 신민회가 해산되었습니다."
+            },
+            {
+                q: "[만화로 보는 역사] 무단 통치 시기(일본 지배 5년째인 1915년) 박상진, 이시영, 박상덕, 서상일 등이 단군의 위패 앞에서 기도하며 비밀을 맹세하고 결성한 단체와 그 최우선 목표는 무엇이었나요?",
+                options: [
+                    "조선 국권 회복단 / 국권 회복",
+                    "황국 협회 / 보부상 이익 보호",
+                    "보안회 / 황무지 개간권 저지",
+                    "찬양회 / 여학교 설립"
+                ],
+                answer: 0,
+                exp: "박상진, 이시영, 박상덕, 서상일 등은 단군의 위패 앞에서 비밀을 맹세하며 '국권 회복'을 최우선 목표로 '조선 국권 회복단'을 조직했습니다."
+            },
+            {
+                q: "[만화로 보는 역사] 조선 국권 회복단이 결사대를 통해 펼친 독립운동 방식과, 1919년 3·1 운동이 일어났을 때 만세 운동을 주도한 지역은 어디였나요?",
+                options: [
+                    "회원들에게 군자금을 받아 독립운동을 펼쳤으며, 3·1 운동 때 경상남도 창원에서 만세 운동을 주도했다.",
+                    "일본 의회에 상소문을 올렸으며, 3·1 운동 때 평안북도 의주에서 만세 운동을 주도했다.",
+                    "미국에 특사를 파견했으며, 3·1 운동 때 제주도에서 만세 운동을 주도했다.",
+                    "신문을 창간하여 계몽 활동을 했으며, 3·1 운동 때 강원도 춘천에서 만세 운동을 주도했다."
+                ],
+                answer: 0,
+                exp: "조선 국권 회복단은 회원들에게 군자금을 모아 독립운동을 전개했고, 1919년 3·1 운동 때는 경상남도 창원에서 만세 운동을 주도하다 이후 일본 경찰의 수사로 해산되었습니다."
+            }
+        ];
+
+        // 2부: 단답형 주관식 10문제 데이터 (객관식과 중복 없음)
+        const saQuestions = [
+            {
+                q: "1910년 8월 29일 대한 제국이 일제에 국권을 빼앗겨 망한 날을 가리키는 말로, '국가 치욕의 날'이라는 뜻을 가진 세 글자 용어는 무엇인가요?",
+                answers: ["국치일", "경술국치", "경술국치일"],
+                displayAnswer: "국치일",
+                exp: "1910년 8월 29일 대한 제국이 망한 날을 국가 치욕의 날이라는 뜻으로 '국치일(경술국치일)'이라고 부릅니다."
+            },
+            {
+                q: "1910년 국권 강탈에 온몸으로 저항하며 스스로 목숨을 끊은 애국지사 황현 선생이 민족혼을 불러일으키기 위해 썼던 역사책의 이름은 무엇인가요? (네 글자)",
+                answers: ["매천야록"],
+                displayAnswer: "매천야록",
+                exp: "황현 선생은 《매천야록》이라는 역사책을 써서 민족혼을 불러일으켰으며, 1910년 국권 강탈에 저항해 순국했습니다."
+            },
+            {
+                q: "1910년 국권을 강탈한 일제가 총독을 파견하여 행정권, 사법권, 군사권 등 모든 권한을 손에 쥐고 우리 민족을 탄압하기 위해 설치한 식민 통치 기관의 이름은 무엇인가요? (다섯 글자)",
+                answers: ["조선총독부"],
+                displayAnswer: "조선 총독부",
+                exp: "일제는 국권 강탈 후 '조선 총독부'를 설치하고 총독에게 모든 권한을 주어 우리 민족을 탄압했습니다."
+            },
+            {
+                q: "1910년 일제가 우리나라 민족 산업의 발전을 막으려고 공표한 제도로, 회사를 세우려면 반드시 조선 총독의 허가를 받아야 했던 법의 이름은 무엇인가요? (세 글자)",
+                answers: ["회사령"],
+                displayAnswer: "회사령",
+                exp: "회사를 세울 때 조선 총독의 허가를 받도록 하여 민족 산업 발전을 가로막은 제도는 '회사령'입니다."
+            },
+            {
+                q: "제1차 세계 대전 후 식량이 부족해진 일본이 한반도에서 강제로 쌀을 많이 생산시켜 일본으로 가져가기 위해 1920년부터 시작한 계획의 이름은 무엇인가요? (여섯 글자)",
+                answers: ["산미증식계획"],
+                displayAnswer: "산미 증식 계획",
+                exp: "1920년부터 일본의 식량 부족을 메우기 위해 한반도에서 쌀을 증산해 수탈한 계획은 '산미 증식 계획'입니다."
+            },
+            {
+                q: "일제가 1938년부터 민족 말살 정책을 펼치면서 멀쩡한 한국식 성과 이름을 놔두고 일본식 이름으로 바꾸도록 강요한 일을 무엇이라고 부르나요? (네 글자)",
+                answers: ["창씨개명"],
+                displayAnswer: "창씨개명",
+                exp: "우리의 성씨와 이름을 일본식으로 바꾸도록 강요한 민족 말살 정책을 '창씨개명'이라고 합니다."
+            },
+            {
+                q: "일제가 민족 말살 정책을 펼치면서 아침 조회 시간 등에 어린 학생들에게 일제의 국왕에게 충성을 맹세하며 무조건 외우도록 강요한 글의 이름은 무엇인가요? (여섯 글자)",
+                answers: ["황국신민서사"],
+                displayAnswer: "황국 신민 서사",
+                exp: "일제의 국왕에게 충성을 맹세하며 어린 학생들에게 강제로 외우게 한 글은 '황국 신민 서사'입니다."
+            },
+            {
+                q: "일제가 침략 전쟁에 필요한 무기를 만들 수 있는 자원이라며 집 안에 있는 숟가락·젓가락·놋그릇 등 쇠붙이까지 모조리 강제로 걷어 간 행위를 무엇이라고 불렀나요? (두 글자)",
+                answers: ["공출"],
+                displayAnswer: "공출",
+                exp: "일제는 '공출'이라는 이름으로 숟가락, 젓가락, 놋그릇 등 쇠붙이라면 모두 강제로 쓸어 갔습니다."
+            },
+            {
+                q: "일제 강점기에 상하수도 시설이 별로 없는 열악한 한국인 거주 지역에서, 도시의 빈민층이 하천가에 짓고 살던 다 쓰러져 가는 집을 무엇이라고 불렀나요? (세 글자)",
+                answers: ["토막집"],
+                displayAnswer: "토막집",
+                exp: "일제 강점기 도시의 가난한 한국인 빈민층(하층민)이 하천가 등에 짓고 살던 열악한 집을 '토막집'이라고 합니다."
+            },
+            {
+                q: "무단 통치 시기 조선 국권 회복단의 박상진이 친일파 암살과 무장 독립운동을 위해 따로 조직하여 김좌진 등과 함께 활동하다가 1918년 일본 경찰의 수사로 해산된 비밀 결사 단체의 이름은 무엇인가요? (다섯 글자)",
+                answers: ["대한광복회"],
+                displayAnswer: "대한 광복회",
+                exp: "조선 국권 회복단의 박상진이 따로 만들어 김좌진 등과 친일파 암살 및 독립운동을 벌인 비밀 결사는 '대한 광복회'입니다."
+            }
+        ];
+
+        let firstUnansweredElement = null;
+
+        // 초기 렌더링
+        function renderQuiz() {
+            const mcContainer = document.getElementById("mcContainer");
+            const saContainer = document.getElementById("saContainer");
+
+            mcContainer.innerHTML = mcQuestions.map((item, idx) => {
+                const qNum = idx + 1;
+                const optionsHtml = item.options.map((opt, oIdx) => `
+                    <label class="option-label" id="mc_${idx}_label_${oIdx}">
+                        <input type="radio" name="mc_${idx}" value="${oIdx}" onchange="handleMcChange(${idx}, ${oIdx})">
+                        <span>${oIdx + 1}) ${opt}</span>
+                    </label>
+                `).join("");
+
+                return `
+                    <div class="question-card" id="qcard_mc_${idx}">
+                        <div class="q-header">
+                            <span class="q-num">${qNum}</span>
+                            <div class="q-title">${item.q}</div>
+                        </div>
+                        <div class="options-list">
+                            ${optionsHtml}
+                        </div>
+                        <div class="feedback-box" id="feedback_mc_${idx}"></div>
+                    </div>
+                `;
+            }).join("");
+
+            saContainer.innerHTML = saQuestions.map((item, idx) => {
+                const qNum = idx + 41;
+                return `
+                    <div class="question-card short-answer-card" id="qcard_sa_${idx}">
+                        <div class="q-header">
+                            <span class="q-num">${qNum}</span>
+                            <div class="q-title">${item.q}</div>
+                        </div>
+                        <div class="short-input-wrap">
+                            <input type="text" class="short-input" id="sa_input_${idx}" placeholder="정답을 입력하세요" oninput="handleSaInput(${idx})" autocomplete="off">
+                        </div>
+                        <div class="feedback-box" id="feedback_sa_${idx}"></div>
+                    </div>
+                `;
+            }).join("");
+
+            updateProgress();
+        }
+
+        function handleMcChange(qIdx, selectedIdx) {
+            const card = document.getElementById(`qcard_mc_${qIdx}`);
+            card.classList.remove("unanswered-warning");
+            for (let i = 0; i < 4; i++) {
+                const lbl = document.getElementById(`mc_${qIdx}_label_${i}`);
+                if (i === selectedIdx) {
+                    lbl.classList.add("selected");
+                } else {
+                    lbl.classList.remove("selected");
+                }
+            }
+            updateProgress();
+        }
+
+        function handleSaInput(sIdx) {
+            const card = document.getElementById(`qcard_sa_${sIdx}`);
+            const val = document.getElementById(`sa_input_${sIdx}`).value.trim();
+            if (val.length > 0) {
+                card.classList.remove("unanswered-warning");
+            }
+            updateProgress();
+        }
+
+        function updateProgress() {
+            let answeredCount = 0;
+
+            for (let i = 0; i < mcQuestions.length; i++) {
+                const checked = document.querySelector(`input[name="mc_${i}"]:checked`);
+                if (checked) answeredCount++;
+            }
+
+            for (let i = 0; i < saQuestions.length; i++) {
+                const val = document.getElementById(`sa_input_${i}`).value.trim();
+                if (val.length > 0) answeredCount++;
+            }
+
+            const total = mcQuestions.length + saQuestions.length;
+            const percent = Math.round((answeredCount / total) * 100);
+
+            document.getElementById("progressText").textContent = `진행률: ${answeredCount} / ${total} (${percent}%)`;
+            document.getElementById("progressFill").style.width = `${percent}%`;
+        }
+
+        // 문자열 정규화 (공백 및 특수기호 제거)
+        function normalizeAnswer(str) {
+            return str.replace(/\s+/g, "").replace(/[<>《》"'「」『』()·]/g, "").toLowerCase();
+        }
+
+        // 채점 함수
+        function gradeQuiz() {
+            let unansweredNumbers = [];
+            firstUnansweredElement = null;
+
+            // 모든 경고 테두리 초기화
+            document.querySelectorAll(".question-card").forEach(el => el.classList.remove("unanswered-warning"));
+
+            // 1. 객관식 미응답 확인
+            for (let i = 0; i < mcQuestions.length; i++) {
+                const checked = document.querySelector(`input[name="mc_${i}"]:checked`);
+                if (!checked) {
+                    unansweredNumbers.push(i + 1);
+                    const card = document.getElementById(`qcard_mc_${i}`);
+                    card.classList.add("unanswered-warning");
+                    if (!firstUnansweredElement) firstUnansweredElement = card;
+                }
+            }
+
+            // 2. 단답형 주관식 미응답 확인
+            for (let i = 0; i < saQuestions.length; i++) {
+                const val = document.getElementById(`sa_input_${i}`).value.trim();
+                if (val === "") {
+                    unansweredNumbers.push(i + 41);
+                    const card = document.getElementById(`qcard_sa_${i}`);
+                    card.classList.add("unanswered-warning");
+                    if (!firstUnansweredElement) firstUnansweredElement = card;
+                }
+            }
+
+            // 안 푼 문제가 하나라도 있으면 채점하지 않고 경고 메시지 표시
+            if (unansweredNumbers.length > 0) {
+                const previewList = unansweredNumbers.slice(0, 10).join(", ") + (unansweredNumbers.length > 10 ? ` 외 ${unansweredNumbers.length - 10}문항` : "번");
+                document.getElementById("modalMessage").innerHTML = `
+                    아직 풀지 않은 문제가 <strong>${unansweredNumbers.length}개</strong> 있습니다.<br>
+                    모든 문제를 다 풀어야 채점할 수 있습니다!<br>
+                    <span style="display:inline-block; margin-top:8px; font-size:0.86rem; color:#b45309; background:#fef3c7; padding:4px 10px; border-radius:6px;">
+                        미완료 문항: ${previewList}
+                    </span>
+                `;
+                document.getElementById("warningModal").style.display = "flex";
+                return;
+            }
+
+            // 모든 문제를 다 푼 경우 채점 진행
+            let mcCorrect = 0;
+            let saCorrect = 0;
+
+            // 객관식 채점
+            mcQuestions.forEach((item, idx) => {
+                const checked = document.querySelector(`input[name="mc_${idx}"]:checked`);
+                const userChoice = parseInt(checked.value, 10);
+                const isCorrect = (userChoice === item.answer);
+                if (isCorrect) mcCorrect++;
+
+                const card = document.getElementById(`qcard_mc_${idx}`);
+                card.classList.remove("correct", "incorrect");
+                card.classList.add(isCorrect ? "correct" : "incorrect");
+
+                for (let oIdx = 0; oIdx < 4; oIdx++) {
+                    const lbl = document.getElementById(`mc_${idx}_label_${oIdx}`);
+                    const radio = lbl.querySelector("input");
+                    radio.disabled = true;
+                    lbl.classList.remove("correct-option", "wrong-option");
+                    if (oIdx === item.answer) {
+                        lbl.classList.add("correct-option");
+                    } else if (oIdx === userChoice && !isCorrect) {
+                        lbl.classList.add("wrong-option");
+                    }
+                }
+
+                const fb = document.getElementById(`feedback_mc_${idx}`);
+                fb.style.display = "block";
+                fb.innerHTML = `
+                    <div class="feedback-status ${isCorrect ? 'pass' : 'fail'}">
+                        ${isCorrect ? '⭕ 정답입니다! (+2점)' : `❌ 오답입니다. (정답: ${item.answer + 1}번 ${item.options[item.answer]})`}
+                    </div>
+                    <div>💡 ${item.exp}</div>
+                `;
+            });
+
+            // 단답형 주관식 채점 (정답 반드시 표시)
+            saQuestions.forEach((item, idx) => {
+                const inputEl = document.getElementById(`sa_input_${idx}`);
+                const userRaw = inputEl.value.trim();
+                const userNorm = normalizeAnswer(userRaw);
+                const acceptedNorms = item.answers.map(a => normalizeAnswer(a));
+                const isCorrect = acceptedNorms.includes(userNorm);
+                if (isCorrect) saCorrect++;
+
+                inputEl.disabled = true;
+
+                const card = document.getElementById(`qcard_sa_${idx}`);
+                card.classList.remove("correct", "incorrect");
+                card.classList.add(isCorrect ? "correct" : "incorrect");
+
+                const fb = document.getElementById(`feedback_sa_${idx}`);
+                fb.style.display = "block";
+                fb.innerHTML = `
+                    <div class="feedback-status ${isCorrect ? 'pass' : 'fail'}">
+                        ${isCorrect ? '⭕ 정답입니다! (+2점)' : `❌ 오답입니다. (입력한 답: ${userRaw})`}
+                    </div>
+                    <div style="margin: 6px 0;">
+                        <span class="short-answer-reveal">정답: ${item.displayAnswer}</span>
+                    </div>
+                    <div>💡 ${item.exp}</div>
+                `;
+            });
+
+            const totalCorrect = mcCorrect + saCorrect;
+            const totalScore = totalCorrect * 2; // 50문항 * 2점 = 100점 만점
+
+            document.getElementById("finalScore").textContent = totalScore;
+            document.getElementById("totalCorrectStat").textContent = `${totalCorrect} / 50문제`;
+            document.getElementById("mcCorrectStat").textContent = `${mcCorrect} / 40문제`;
+            document.getElementById("saCorrectStat").textContent = `${saCorrect} / 10문제`;
+
+            let msg = "";
+            if (totalScore === 100) {
+                msg = "완벽합니다! 『한국사 뛰어넘기 5』 8장 '일제 강점기가 시작되다' 내용을 완벽히 마스터하셨네요! 🎉";
+            } else if (totalScore >= 80) {
+                msg = "훌륭해요! 일제 강점기 통치 방식의 변화와 비밀 결사 운동을 아주 잘 이해하고 있습니다. 틀린 문제만 가볍게 복습해 보세요! 👍";
+            } else if (totalScore >= 60) {
+                msg = "잘했어요! 아래 표시된 정답과 해설을 읽으며 헷갈렸던 개념을 다시 정리해 보세요. 😊";
+            } else {
+                msg = "끝까지 문제를 모두 풀어낸 점이 멋집니다! 해설을 꼼꼼히 확인하고 한 번 더 도전해 보세요! 💪";
+            }
+            document.getElementById("resultSubtext").textContent = msg;
+
+            const resultCard = document.getElementById("resultCard");
+            resultCard.style.display = "block";
+            document.getElementById("submitBtn").style.display = "none";
+            document.getElementById("resetBtn").style.display = "block";
+
+            resultCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        function closeModal() {
+            document.getElementById("warningModal").style.display = "none";
+            if (firstUnansweredElement) {
+                firstUnansweredElement.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+        }
+
+        function resetQuiz() {
+            document.getElementById("resultCard").style.display = "none";
+            document.getElementById("submitBtn").style.display = "block";
+            document.getElementById("resetBtn").style.display = "none";
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        window.addEventListener("DOMContentLoaded", renderQuiz);
+    </script>
+</body>
+</html>
