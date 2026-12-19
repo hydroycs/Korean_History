@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>한국사 뛰어넘기 6 - 3장 6·25 전쟁의 아픔을 겪다 퀴즈</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --primary-bg: #eff6ff;
+            --accent: #d97706;
+            --success: #16a34a;
+            --success-bg: #f0fdf4;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --text-main: #1f2937;
+            --text-sub: #4b5563;
+            --border: #e5e7eb;
+            --card-bg: #ffffff;
+            --bg-body: #f3f4f6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", "맑은 고딕", sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+
+        /* 상단 고정 진행률 바 */
+        .sticky-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 16px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .sticky-inner {
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+
+        .progress-track {
+            flex: 1;
+            height: 10px;
+            background-color: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            border-radius: 999px;
+            transition: width 0.25s ease;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+
+        /* 헤더 카드 */
+        .header-card {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 28px 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 20px rgba(30, 58, 138, 0.15);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .header-card h1 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            word-break: keep-all;
+        }
+
+        .header-card p {
+            font-size: 0.95rem;
+            opacity: 0.92;
+            word-break: keep-all;
+        }
+
+        .info-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .info-pill {
+            background: rgba(15, 23, 42, 0.25);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* 섹션 구분 타이틀 */
+        .section-header {
+            background: #ffffff;
+            border-left: 6px solid var(--primary);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin: 28px 0 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .section-header.short-answer {
+            border-left-color: var(--accent);
+        }
+
+        .section-header h2 {
+            font-size: 1.25rem;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .section-header p {
+            font-size: 0.9rem;
+            color: var(--text-sub);
+        }
+
+        /* 문제 카드 */
+        .question-card {
+            background: var(--card-bg);
+            border: 2px solid transparent;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: border-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .question-card.unanswered-warning {
+            border-color: #f59e0b;
+            background-color: #fffbeb;
+        }
+
+        .question-card.correct {
+            border-color: var(--success);
+            background-color: var(--success-bg);
+        }
+
+        .question-card.incorrect {
+            border-color: var(--danger);
+            background-color: var(--danger-bg);
+        }
+
+        .q-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .q-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            height: 34px;
+            padding: 0 8px;
+            border-radius: 8px;
+            background: var(--primary-bg);
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.92rem;
+            flex-shrink: 0;
+        }
+
+        .short-answer-card .q-num {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .q-title {
+            font-size: 1.03rem;
+            font-weight: 700;
+            color: var(--text-main);
+            word-break: keep-all;
+            padding-top: 3px;
+        }
+
+        /* 객관식 보기 스타일 */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            background: #ffffff;
+            transition: all 0.15s ease;
+            font-size: 0.96rem;
+            word-break: keep-all;
+        }
+
+        .option-label:hover {
+            border-color: var(--primary-light);
+            background: var(--primary-bg);
+        }
+
+        .option-label input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .option-label.selected {
+            border-color: var(--primary);
+            background-color: var(--primary-bg);
+            font-weight: 600;
+        }
+
+        .option-label.correct-option {
+            border-color: var(--success);
+            background-color: #dcfce7;
+            font-weight: 700;
+            color: #14532d;
+        }
+
+        .option-label.wrong-option {
+            border-color: var(--danger);
+            background-color: #fee2e2;
+            color: #7f1d1d;
+            text-decoration: line-through;
+        }
+
+        /* 단답형 주관식 입력창 */
+        .short-input-wrap {
+            margin-top: 6px;
+        }
+
+        .short-input {
+            width: 100%;
+            padding: 13px 16px;
+            font-size: 1rem;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #ffffff;
+        }
+
+        .short-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+        }
+
+        /* 채점 피드백 박스 */
+        .feedback-box {
+            display: none;
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .feedback-status {
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .feedback-status.pass {
+            color: var(--success);
+        }
+
+        .feedback-status.fail {
+            color: var(--danger);
+        }
+
+        .short-answer-reveal {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: #fef3c7;
+            color: #92400e;
+            font-weight: 700;
+        }
+
+        /* 하단 버튼 및 결과 영역 */
+        .action-area {
+            margin-top: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px 24px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #ffffff;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.99);
+        }
+
+        .btn-reset {
+            width: 100%;
+            padding: 14px 24px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            background: #e2e8f0;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            display: none;
+        }
+
+        /* 결과 성적표 카드 */
+        .result-card {
+            display: none;
+            background: #ffffff;
+            border: 3px solid var(--primary);
+            border-radius: 16px;
+            padding: 28px 20px;
+            margin-top: 24px;
+            text-align: center;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+        }
+
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: var(--primary-bg);
+            border: 6px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+
+        .score-number {
+            font-size: 2.3rem;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1.1;
+        }
+
+        .score-unit {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            font-weight: 700;
+        }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .stat-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 8px;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            margin-bottom: 4px;
+        }
+
+        .stat-value {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        /* 모달 알림창 */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 16px;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            border-radius: 16px;
+            max-width: 420px;
+            width: 100%;
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            animation: popIn 0.2s ease-out;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.92); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-icon {
+            font-size: 2.4rem;
+            margin-bottom: 8px;
+        }
+
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--danger);
+            margin-bottom: 8px;
+        }
+
+        .modal-desc {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            margin-bottom: 18px;
+            word-break: keep-all;
+        }
+
+        .modal-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            .header-card {
+                padding: 22px 18px;
+            }
+            .header-card h1 {
+                font-size: 1.35rem;
+            }
+            .question-card {
+                padding: 16px;
+            }
+            .q-title {
+                font-size: 0.98rem;
+            }
+            .option-label {
+                padding: 11px 12px;
+                font-size: 0.92rem;
+            }
+            .result-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 상단 고정 진행 상태바 -->
+    <div class="sticky-bar">
+        <div class="sticky-inner">
+            <span class="progress-text" id="progressText">진행률: 0 / 50 (0%)</span>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 헤더 -->
+        <div class="header-card">
+            <span class="badge">한국사 뛰어넘기 6 (스푼북) · 제3장</span>
+            <h1>3. 6·25 전쟁의 아픔을 겪다</h1>
+            <p>본문과 연표, 세계 역사와 우리(중국은 어떻게 분단국가가 되었을까?), 종군 기자 리포트(진정한 전쟁의 영웅, 학도 의용군) 내용을 바탕으로 구성된 50문항 종합 퀴즈입니다. 모든 문제를 다 풀어야 채점이 진행됩니다.</p>
+            <div class="info-pills">
+                <span class="info-pill">객관식 40문항 (80점)</span>
+                <span class="info-pill">단답형 주관식 10문항 (20점)</span>
+                <span class="info-pill">총 50문항 · 100점 만점 (문항당 2점)</span>
+            </div>
+        </div>
+
+        <!-- 성적 결과 카드 (채점 후 상단에 표시) -->
+        <div class="result-card" id="resultCard">
+            <div class="score-circle">
+                <span class="score-number" id="finalScore">0</span>
+                <span class="score-unit">/ 100점</span>
+            </div>
+            <h2 id="resultHeadline" style="margin-bottom: 6px; font-size: 1.35rem;">채점 완료!</h2>
+            <p id="resultSubtext" style="color: var(--text-sub); font-size: 0.95rem;"></p>
+            <div class="result-stats">
+                <div class="stat-box">
+                    <div class="stat-label">전체 맞은 문제 수</div>
+                    <div class="stat-value" id="totalCorrectStat">0 / 50</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">객관식 정답 수</div>
+                    <div class="stat-value" id="mcCorrectStat">0 / 40</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">단답형 정답 수</div>
+                    <div class="stat-value" id="saCorrectStat">0 / 10</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1부: 객관식 40문항 -->
+        <div class="section-header">
+            <h2>[1부] 객관식 40문항 (1번 ~ 40번)</h2>
+            <p>각 문제에서 가장 알맞은 보기를 하나씩 골라 주세요. (문항당 2점)</p>
+        </div>
+        <div id="mcContainer"></div>
+
+        <!-- 2부: 단답형 주관식 10문항 -->
+        <div class="section-header short-answer">
+            <h2>[2부] 단답형 주관식 10문항 (41번 ~ 50번)</h2>
+            <p>빈칸에 알맞은 정답을 직접 입력해 주세요. 채점 시 정답과 해설이 함께 표시됩니다. (문항당 2점)</p>
+        </div>
+        <div id="saContainer"></div>
+
+        <!-- 하단 제출 버튼 -->
+        <div class="action-area">
+            <button type="button" class="btn-submit" id="submitBtn" onclick="gradeQuiz()">채점하기 (50문항 완료 후 클릭)</button>
+            <button type="button" class="btn-reset" id="resetBtn" onclick="resetQuiz()">다시 풀기</button>
+        </div>
+    </div>
+
+    <!-- 미완료 문항 안내 모달 -->
+    <div class="modal-overlay" id="warningModal">
+        <div class="modal-box">
+            <div class="modal-icon">⚠️</div>
+            <div class="modal-title">문제를 모두 풀어 주세요!</div>
+            <div class="modal-desc" id="modalMessage">아직 풀지 않은 문제가 있습니다. 모든 문제를 다 풀어야 채점할 수 있습니다.</div>
+            <button type="button" class="modal-btn" onclick="closeModal()">미완료 문제로 이동하기</button>
+        </div>
+    </div>
+
+    <script>
+        // 1부: 객관식 40문제 데이터 (단답형 10문제와 중복되지 않음)
+        const mcQuestions = [
+        {
+                "q": "[연표] 1945년에 일어난 사건과 1948년에 있었던 역사적 사건이 바르게 짝지어진 것은 무엇인가요?",
+                "options": [
+                        "광복을 맞이하다 - 대한민국 정부 수립을 선포하다",
+                        "6·25 전쟁이 일어나다 - 4·19 혁명이 일어나다",
+                        "대한민국 정부 수립을 선포하다 - 광복을 맞이하다",
+                        "새마을 운동이 시작되다 - 6월 민주 항쟁이 일어나다"
+                ],
+                "answer": 0,
+                "exp": "연표에서 1945년에 광복을 맞이했고, 1948년에 대한민국 정부 수립을 선포했음을 확인할 수 있습니다."
+        },
+        {
+                "q": "[연표] 3장 도입부 연표에 붉은 글씨로 강조된 사건(1950년)과, 1960년에 “부정선거 다시 하라!”를 외치며 일어난 사건이 바르게 연결된 것은 무엇인가요?",
+                "options": [
+                        "태평양 전쟁 - 6월 민주 항쟁",
+                        "6·25 전쟁 - 4·19 혁명",
+                        "청·일 전쟁 - 새마을 운동",
+                        "6·25 전쟁 - 외환 위기"
+                ],
+                "answer": 1,
+                "exp": "3장 연표에 붉은 글씨로 강조된 1950년에 6·25 전쟁이 일어났고, 1960년에 4·19 혁명이 일어났습니다."
+        },
+        {
+                "q": "[연표] 1970년에 “잘 살아 보세” 노래와 함께 시작된 운동과, 1987년에 “호헌철폐! 독재타도!”를 외치며 일어난 사건이 바르게 짝지어진 것은 무엇인가요?",
+                "options": [
+                        "물산 장려 운동 - 3·1 운동",
+                        "국채 보상 운동 - 4·19 혁명",
+                        "새마을 운동 - 6월 민주 항쟁",
+                        "브나로드 운동 - 남북 정상 회담"
+                ],
+                "answer": 2,
+                "exp": "1970년에 새마을 운동이 시작되었고, 1987년에 6월 민주 항쟁이 일어났습니다."
+        },
+        {
+                "q": "[연표] 1997년(“금을 모아 나라 빚 갚자!”), 2000년, 2002년에 있었던 역사적 사건이 연도 순서대로 바르게 나열된 것은 무엇인가요?",
+                "options": [
+                        "남북 정상 회담 - 외환 위기 - 한·일 월드컵 대회",
+                        "한·일 월드컵 대회 - 외환 위기 - 남북 정상 회담",
+                        "외환 위기 - 한·일 월드컵 대회 - 남북 정상 회담",
+                        "외환 위기 - 남북 정상 회담 - 한·일 월드컵 대회"
+                ],
+                "answer": 3,
+                "exp": "1997년 외환 위기, 2000년 남북 정상 회담, 2002년 한·일 월드컵 대회 순서로 일어났습니다."
+        },
+        {
+                "q": "남한과 북한에 각각 정부가 세워진 뒤 6·25 전쟁이 일어나기 전까지 북위 38도선 근처에서 벌어진 상황으로 옳은 것은 무엇인가요?",
+                "options": [
+                        "남한과 북한 사이에 크고 작은 군사적 충돌이 끊이지 않았고, 서로 상대방을 무너뜨리고 통일을 이뤄야 한다는 주장이 나왔다.",
+                        "남한과 북한이 자유롭게 왕래하며 평화적으로 물건을 사고팔았다.",
+                        "38도선의 철조망을 모두 철거하고 공동으로 군대를 해산했다.",
+                        "미군과 소련군이 38도선 위에서 합동 축제를 열었다."
+                ],
+                "answer": 0,
+                "exp": "정부 수립 후 38도선 근처에서는 크고 작은 군사적 충돌이 끊이지 않았으며, 남북의 대립이 갈수록 심해졌습니다."
+        },
+        {
+                "q": "전쟁 전 북한의 공산 세력을 물리치고 통일을 이룩해야 한다는 건의에 대해, 이승만 대통령이 우선적으로 지시한 내용은 무엇이었나요?",
+                "options": [
+                        "당장 소련에 사절단을 보내 평화 조약을 맺도록 하시오.",
+                        "우선 남쪽에 숨어 있는 공산주의자들부터 찾아내어 북한과의 접촉을 끊도록 하시오.",
+                        "북한에 쌀과 비료를 먼저 보내 도와주도록 하시오.",
+                        "유엔에 요청해 휴전선을 미리 긋도록 하시오."
+                ],
+                "answer": 1,
+                "exp": "이승만 대통령은 우선 남쪽에 숨어 있는 공산주의자들부터 찾아내어 북한과의 접촉을 끊도록 지시했습니다."
+        },
+        {
+                "q": "전쟁 전 남한을 공격하여 공산화시켜야 한다는 주장이 나오자, 김일성 위원장이 먼저 지시한 일은 무엇이었나요?",
+                "options": [
+                        "남한 정부에 남북 정상 회담을 제안하도록 하시오.",
+                        "미국에 도움을 요청해 무기를 사 오도록 하시오.",
+                        "우선 간첩들을 몰래 내려 보내어 남한을 혼란에 빠뜨리도록 하시오.",
+                        "38도선 근처의 군대를 모두 평양으로 철수시키시오."
+                ],
+                "answer": 2,
+                "exp": "김일성은 우선 간첩들을 몰래 내려 보내어 남한을 혼란에 빠뜨리라고 지시했습니다."
+        },
+        {
+                "q": "북한이 남한을 침략하기 위해 도움을 요청한 두 나라와, 탱크 등의 무기를 지원해 주어 북한의 군사력을 강화시킨 나라가 바르게 연결된 것은 무엇인가요?",
+                "options": [
+                        "도움을 요청한 나라: 미국과 영국 / 탱크 지원: 영국",
+                        "도움을 요청한 나라: 일본과 독일 / 탱크 지원: 일본",
+                        "도움을 요청한 나라: 프랑스와 소련 / 탱크 지원: 프랑스",
+                        "도움을 요청한 나라: 중국과 소련 / 탱크 지원: 소련"
+                ],
+                "answer": 3,
+                "exp": "북한은 남한을 침략하기 위해 중국과 소련에 도움을 요청했고, 소련으로부터 탱크 등의 무기를 지원받아 군사력을 크게 강화했습니다."
+        },
+        {
+                "q": "1950년 6월 25일 새벽 북한군이 탱크를 앞세워 남한을 침략했을 때, 서울 시민들이 사태가 심각하다는 걸 알아차리게 된 계기는 무엇이었나요?",
+                "options": [
+                        "처음에는 38도선 근처에서 자주 있던 작은 전투인 줄 알았으나, 북쪽에서 피란민들이 내려오자 그제야 사태의 심각성을 알아차렸다.",
+                        "전쟁이 일어난 지 1년 뒤에 신문 기사를 보고 처음 알게 되었다.",
+                        "중국군이 서울 시내로 들어와 방송을 하자 알게 되었다.",
+                        "전쟁이 일어나기 한 달 전에 미리 대피 훈련을 해서 알고 있었다."
+                ],
+                "answer": 0,
+                "exp": "서울 시민들은 처음에 자주 있던 작은 충돌인 줄 알았으나 북쪽에서 피란민들이 몰려 내려오자 비로소 사태가 심각하다는 것을 깨달았습니다."
+        },
+        {
+                "q": "6·25 전쟁이 시작된 지 3일 만인 1950년 6월 28일에 일어난 일과, 당시 우리 국군이 북한군을 막아 내지 못한 까닭은 무엇이었나요?",
+                "options": [
+                        "국군이 평양을 점령했다 / 북한군의 무기가 부족했기 때문에",
+                        "북한군이 서울을 점령했다 / 우리 국군이 빈약한 무기로 용감하게 싸웠지만 군사력이 앞선 북한군의 공격을 막아 내기 어려웠기 때문에",
+                        "휴전 협정이 체결되었다 / 양쪽 모두 전투를 원하지 않았기 때문에",
+                        "유엔군이 압록강까지 진격했다 / 소련군이 철수했기 때문에"
+                ],
+                "answer": 1,
+                "exp": "전쟁 발발 3일 만인 1950년 6월 28일 북한군이 서울을 점령했으며, 우리 국군은 빈약한 무기로 맞서 싸우다 일시 후퇴할 수밖에 없었습니다."
+        },
+        {
+                "q": "한반도의 전쟁 상황을 지켜보던 유엔이 북한을 물리치기 위해 우리나라에 파견한 유엔군에는 모두 몇 개국이 참여했나요?",
+                "options": [
+                        "3개국",
+                        "8개국",
+                        "16개국",
+                        "50개국"
+                ],
+                "answer": 2,
+                "exp": "유엔은 북한의 남침을 물리치기 위해 16개국이 참여한 유엔군을 우리나라에 파견했습니다."
+        },
+        {
+                "q": "1950년 9월 15일 성공하여 전쟁의 판세를 완전히 역전시키고 국군에게 유리하게 바꿔 놓은 작전의 이름은 무엇인가요?",
+                "options": [
+                        "국내 진입 작전",
+                        "북진 통일 작전",
+                        "포항 탈환 작전",
+                        "인천 상륙 작전"
+                ],
+                "answer": 3,
+                "exp": "1950년 9월 15일 인천 상륙 작전이 성공하면서 전쟁 상황은 국군과 유엔군에게 유리하게 역전되었습니다."
+        },
+        {
+                "q": "인천 상륙 작전 성공 이후 국군과 유엔군이 서울을 되찾은 날짜와, 평양을 거쳐 진격한 최북단 지역 및 날짜가 바르게 짝지어진 것은 무엇인가요?",
+                "options": [
+                        "9월 28일 서울 수복 / 10월 26일 압록강 연안까지 진격",
+                        "8월 15일 서울 수복 / 9월 15일 두만강 연안까지 진격",
+                        "10월 26일 서울 수복 / 12월 25일 백두산까지 진격",
+                        "7월 27일 서울 수복 / 10월 19일 만주까지 진격"
+                ],
+                "answer": 0,
+                "exp": "국군과 유엔군은 1950년 9월 28일 서울을 되찾고 평양을 거쳐 10월 26일 압록강 연안까지 진격했습니다."
+        },
+        {
+                "q": "국군과 유엔군이 압록강 연안까지 진격하자 크게 당황한 김일성이 급히 도움을 요청하여 대규모 군대를 파견해 전쟁에 참여한 나라는 어디인가요?",
+                "options": [
+                        "일본",
+                        "중국",
+                        "인도",
+                        "독일"
+                ],
+                "answer": 1,
+                "exp": "크게 당황한 김일성이 급히 도움을 요청하자, 중국이 대규모 군대를 파견하여 6·25 전쟁에 참전했습니다."
+        },
+        {
+                "q": "중국군의 대규모 참전으로 전세가 다시 바뀌어 서울이 북한군에게 다시 점령당한 날짜와, 당시 서울 시민들의 대처로 옳은 것은 무엇인가요?",
+                "options": [
+                        "1950년 6월 28일 / 아무도 모른 채 서울에 그대로 남아 있었다.",
+                        "1950년 9월 28일 / 서울 시내에서 승리 축하 잔치를 열었다.",
+                        "1951년 1월 4일 / 서울 시민들은 중국군이 밀려온다는 소식을 듣고 대부분 미리 피란을 갔다.",
+                        "1953년 7월 27일 / 서울 시민들이 모두 북쪽으로 이동했다."
+                ],
+                "answer": 2,
+                "exp": "1951년 1월 4일 서울이 다시 점령당했으나, 서울 시민들은 중국군이 밀려온다는 소식을 듣고 대부분 미리 피란을 갔습니다."
+        },
+        {
+                "q": "1951년 초 남쪽으로 후퇴했던 국군과 유엔군이 다시 반격을 가하여 서울을 되찾은 뒤, 서로 밀고 밀리는 치열한 전투가 반복된 지역은 어디인가요?",
+                "options": [
+                        "압록강 연안 일대",
+                        "제주도 일대",
+                        "지리산 일대",
+                        "북위 38도선 일대"
+                ],
+                "answer": 3,
+                "exp": "국군과 유엔군이 서울을 되찾고 북위 38도선 근처까지 진격한 뒤, 전투는 38도선 일대에서 서로 밀고 밀리는 상황이 반복되었습니다."
+        },
+        {
+                "q": "1951년 6월 유엔에 휴전을 제안한 나라와, 미국이 이 제안을 받아들여 휴전 회담이 처음 시작된 시기가 바르게 연결된 것은 무엇인가요?",
+                "options": [
+                        "소련 / 1951년 7월",
+                        "중국 / 1950년 10월",
+                        "영국 / 1952년 1월",
+                        "북한 / 1953년 6월"
+                ],
+                "answer": 0,
+                "exp": "1951년 6월 소련이 유엔에 휴전을 제안하자 미국도 이를 받아들이면서 1951년 7월부터 휴전 회담이 시작되었습니다."
+        },
+        {
+                "q": "휴전 회담이 시작되었을 때 이승만 대통령이 발표한 입장으로 옳은 것은 무엇인가요?",
+                "options": [
+                        "당장 내일이라도 무조건 휴전 협정에 서명하자고 주장했다.",
+                        "휴전에 절대 반대하며, 반드시 북한으로 진격하여 남북한 통일 정부를 세우겠다고(북진 통일) 발표했다.",
+                        "유엔군을 모두 철수시키고 소련과 직접 협상하겠다고 발표했다.",
+                        "남한과 북한을 영구히 두 개의 나라로 나누자고 제안했다."
+                ],
+                "answer": 1,
+                "exp": "이승만 대통령은 통일을 이루지 못한 채 휴전할 수 없다며 휴전에 절대 반대하고 북진 통일을 주장했습니다."
+        },
+        {
+                "q": "1951년 7월에 시작된 휴전 회담이 무려 2년이 지나도록 별 진전이 없었던 가장 큰 이유(의견이 엇갈린 두 가지 문제)는 무엇이었나요?",
+                "options": [
+                        "전쟁 배상금 액수와 임시 수도의 위치 문제",
+                        "유엔군의 파병 국가 수와 국기 모양 문제",
+                        "휴전선의 위치와 포로 교환 문제",
+                        "통일 정부의 나라 이름과 헌법 조항 문제"
+                ],
+                "answer": 2,
+                "exp": "휴전 회담은 휴전선의 위치와 포로 교환 문제 등에서 의견이 엇갈렸기 때문에 2년이 지나도록 별 진전이 없었습니다."
+        },
+        {
+                "q": "끝까지 북진 통일을 주장하던 이승만 대통령이 마침내 휴전에 동의하게 된 조건은 무엇이었나요?",
+                "options": [
+                        "소련으로부터 석유와 탱크를 무상으로 받기로 약속받았기 때문에",
+                        "북한이 평양을 남한에 넘겨주겠다고 약속했기 때문에",
+                        "유엔이 대한민국에 영구적인 의장국 자리를 약속했기 때문에",
+                        "미국으로부터 대한민국 정부에 대한 군사적 지원과 경제적 도움을 약속받았기 때문에"
+                ],
+                "answer": 3,
+                "exp": "이승만 대통령은 미국으로부터 대한민국 정부에 대한 군사적 지원과 경제적 도움을 약속받고 마침내 휴전에 동의했습니다."
+        },
+        {
+                "q": "6·25 전쟁의 휴전이 최종 결정되어 서명된 날짜와, 그 이후 우리나라의 상태에 대한 설명으로 옳은 것은 무엇인가요?",
+                "options": [
+                        "1953년 7월 27일 / 38도선 대신 휴전선이 남북을 가르는 경계선이 되었고, 전쟁이 완전히 끝난 것이 아니라 잠시 중단된 휴전 상태가 오늘날까지 계속되고 있다.",
+                        "1951년 7월 27일 / 38도선이 사라지고 평화 통일이 이루어졌다.",
+                        "1953년 8월 15일 / 완전한 종전 협정이 맺어져 군대가 모두 철수했다.",
+                        "1955년 6월 25일 / 압록강이 남북을 가르는 경계선이 되었다."
+                ],
+                "answer": 0,
+                "exp": "1953년 7월 27일 휴전이 결정되었으며, 38도선 대신 휴전선이 경계선이 되어 전쟁이 잠시 중단된 휴전 상태가 오늘날까지 이어지고 있습니다."
+        },
+        {
+                "q": "3년여 동안 이어진 6·25 전쟁이 남북한 모두에게 남긴 인명 피해 규모와 가족들이 겪은 아픔으로 본문 45쪽에 소개된 내용은 무엇인가요?",
+                "options": [
+                        "약 5만 명이 다쳤고, 전쟁이 끝난 뒤 모든 가족이 곧바로 다시 만났다.",
+                        "무려 500만 명에 이르는 사람들이 죽거나 다쳤으며, 가족이 남과 북으로 흩어져 생사조차 확인하지 못하고 많은 어린이들이 고아가 되었다.",
+                        "군인들만 일부 희생되었을 뿐 민간인과 어린이는 전혀 피해를 입지 않았다.",
+                        "국토와 도로는 그대로 보존되었고 인명 피해만 약간 있었다."
+                ],
+                "answer": 1,
+                "exp": "6·25 전쟁으로 무려 500만 명에 이르는 사람들이 죽거나 다쳤고, 수많은 이산가족과 전쟁 고아가 발생했습니다."
+        },
+        {
+                "q": "6·25 전쟁 중에 군인뿐만 아니라 수많은 민간인들까지 희생되고 고문을 당했던 안타까운 이유는 무엇이었나요?",
+                "options": [
+                        "민간인들이 모두 외국으로 도망가려 했기 때문에",
+                        "민간인들이 세금을 내지 않고 거부했기 때문에",
+                        "상대편을 도와주었다는 이유로, 북한군 점령 시 국군·경찰 협조자와 공무원이 희생당하고 국군 점령 시에는 북한군 협조자들이 어려움을 겪었기 때문에",
+                        "민간인들이 휴전 회담을 방해했기 때문에"
+                ],
+                "answer": 2,
+                "exp": "전쟁 중 점령 세력이 바뀔 때마다 상대편에 협조했다는 이유로 수많은 민간인이 희생당하거나 고문을 당하는 비극이 벌어졌습니다."
+        },
+        {
+                "q": "6·25 전쟁 이후 남북한 모두 극심한 굶주림과 경제적 어려움을 겪게 된 원인으로 본문 45쪽에 설명된 내용은 무엇인가요?",
+                "options": [
+                        "전쟁 중 외국에서 식량과 공산품이 너무 많이 들어와 물건값이 떨어졌기 때문에",
+                        "국민들이 농사와 공장 일을 그만두고 모두 해외로 이민을 갔기 때문에",
+                        "원조 물자가 전혀 들어오지 않아 화폐를 만들 수 없었기 때문에",
+                        "국토가 황폐해지고 농사지을 인구가 줄어 식량이 모자랐으며, 공장이 파괴되어 생활필수품 생산이 크게 줄어들었기 때문에"
+                ],
+                "answer": 3,
+                "exp": "국토 황폐화와 인구 감소로 농작물 생산이 어려워 식량이 부족했고, 공장 파괴로 생활필수품 생산이 급감해 큰 경제적 어려움을 겪었습니다."
+        },
+        {
+                "q": "휴전 협정이 체결된 뒤 미국 등 여러 나라의 원조 물자로 들어온 원료들을 상품으로 만들며 우리나라에서 가장 먼저 발전하기 시작한 세 가지 공업(삼백 산업)은 무엇이었나요?",
+                "options": [
+                        "밀가루, 설탕, 섬유(면방직) 공업",
+                        "자동차, 반도체, 조선 공업",
+                        "석유 화학, 철강, 항공 공업",
+                        "도자기, 인삼, 한지 공업"
+                ],
+                "answer": 0,
+                "exp": "원조 물자로 들어온 원료들을 가공하는 밀가루, 설탕, 섬유(면방직) 공업이 전후 가장 먼저 발전하기 시작했습니다."
+        },
+        {
+                "q": "휴전 후 전쟁으로 잿더미가 된 땅에서 무너진 도로와 건물 등을 다시 짓고 재건하기 위해 세운 대표적인 두 공장으로 본문 45쪽에 소개된 것은 무엇인가요?",
+                "options": [
+                        "자동차 공장과 컴퓨터 공장",
+                        "시멘트 공장과 비료 공장",
+                        "영화 필름 공장과 라디오 공장",
+                        "화약 공장과 대포 공장"
+                ],
+                "answer": 1,
+                "exp": "시멘트 공장과 비료 공장을 세워 무너진 도로와 건물 등을 다시 짓고 농업을 회복할 수 있게 되었습니다."
+        },
+        {
+                "q": "본문 46쪽 사진에 실린 '6·25 전쟁 때 북한군의 공격으로 폐허가 된 서울의 거리'는 어디이며, 사진 속 사람들은 어떻게 살아가고 있나요?",
+                "options": [
+                        "서울 강남 / 높은 아파트 단지에 살고 있다.",
+                        "서울 여의도 / 강가에 큰 배를 띄워 놓고 살고 있다.",
+                        "서울 을지로 / 폐허가 된 건물더미 옆에 가건물을 짓고 사람들이 살고 있다.",
+                        "서울 종로 / 멀쩡한 기와집에서 평화롭게 살고 있다."
+                ],
+                "answer": 2,
+                "exp": "본문 46쪽 사진은 북한군의 공격으로 폐허가 된 서울 을지로의 모습으로, 건물더미 옆에 가건물을 짓고 살아가는 시민들의 모습이 담겨 있습니다."
+        },
+        {
+                "q": "6·25 전쟁 이후 북한의 정치에서 김일성이 강력한 권력을 행사하며 내세운 구호와 정책 방향은 무엇이었나요?",
+                "options": [
+                        "미국과 손을 잡고 자유주의 경제를 발전시키자고 했다.",
+                        "남한과 즉시 국회를 통합해 선거를 치르자고 했다.",
+                        "소련과 중국을 몰아내고 중립국을 세우자고 했다.",
+                        "미국을 원수라고 규정하며 미국에 반대하는 정책을 펴고 강력한 권력을 행사했다."
+                ],
+                "answer": 3,
+                "exp": "북한에서는 김일성이 '미국은 우리의 원수다. 모두 힘을 합하여 미국을 몰아내자.'라며 미국에 반대하는 정책을 펴고 강력한 권력을 행사했습니다."
+        },
+        {
+                "q": "6·25 전쟁이 남한과 북한 사람들에게 남긴 가장 뼈아픈 정신적 피해는 무엇이었나요?",
+                "options": [
+                        "남한과 북한이 같은 민족이라는 사실을 잊은 듯 서로를 원수처럼 여기며 불신이 깊어지고 대결 국면으로 치달았다.",
+                        "남북한 사람들이 외국 문화를 전혀 받아들이지 않게 되었다.",
+                        "남북한이 서로 다른 문자를 만들어 쓰게 되었다.",
+                        "전쟁에 대한 기억을 모두 잊고 분단의 아픔을 느끼지 못하게 되었다."
+                ],
+                "answer": 0,
+                "exp": "전쟁을 겪으며 남한과 북한은 같은 민족이라는 사실을 잊은 듯 서로를 원수처럼 여기며 불신과 대결 국면이 깊어졌습니다."
+        },
+        {
+                "q": "[세계 역사와 우리] 우리나라처럼 분단국가가 된 중국에서 1911년 신해혁명을 겪은 후, 1912년 청나라가 멸망하고 중화민국을 세운 지도자는 누구인가요?",
+                "options": [
+                        "홍수전",
+                        "쑨원",
+                        "위안스카이",
+                        "푸이"
+                ],
+                "answer": 1,
+                "exp": "중국은 1911년 신해혁명 이후 1912년 청나라가 멸망하고 '쑨원'이 중화민국을 세웠습니다."
+        },
+        {
+                "q": "[세계 역사와 우리] 중화민국 수립 이후 중국의 지배권을 놓고 오랫동안 대립한 두 세력 가운데, 자유주의 세력을 이끌었으나 패배하여 바다 건너 타이완으로 건너간 지도자는 누구인가요?",
+                "options": [
+                        "광서제",
+                        "황준헌",
+                        "장제스",
+                        "이홍장"
+                ],
+                "answer": 2,
+                "exp": "자유주의 세력을 이끌던 '장제스'는 공산주의 세력과의 대립에서 패배해 바다 건너 타이완으로 건너갔습니다."
+        },
+        {
+                "q": "[세계 역사와 우리] 1949년 중국 내전에서 공산주의 세력이 승리한 결과, 현재 중국이 나뉘어 있는 두 나라의 이름이 바르게 짝지어진 것은 무엇인가요?",
+                "options": [
+                        "청나라와 만주국",
+                        "중화민국과 홍콩",
+                        "명나라와 티베트",
+                        "중화 인민 공화국과 타이완"
+                ],
+                "answer": 3,
+                "exp": "1949년 공산주의 국가인 중화 인민 공화국이 세워지고 장제스가 타이완으로 건너가면서, 현재 중국은 중화 인민 공화국과 타이완 두 나라로 나뉘어 있습니다."
+        },
+        {
+                "q": "[종군 기자 리포트] 6·25 전쟁이 일어난 직후 조국을 구하기 위해 지원한 어린 학생들에게, 처음에는 바로 전쟁터에 내보내지 않고 어떤 일을 맡겼나요?",
+                "options": [
+                        "위문품 전달이나 부상병 치료를 보조하는 일",
+                        "탱크를 운전하고 전투기를 조종하는 일",
+                        "휴전 회담장에서 통역을 맡는 일",
+                        "외국에서 군수 물자를 수입해 오는 일"
+                ],
+                "answer": 0,
+                "exp": "처음에는 어린 학생들을 바로 전쟁터에 내보내지 않고 위문품 전달이나 부상병 치료를 보조하는 후방 지원 업무를 맡겼습니다."
+        },
+        {
+                "q": "[종군 기자 리포트] 처음에는 후방 지원 임무를 맡겼던 어린 학생들을 결국 치열한 실제 전선에 투입하게 된 결정적인 계기는 무엇이었나요?",
+                "options": [
+                        "중국군이 압록강을 넘어 참전하자",
+                        "전쟁이 일어난 지 3일 만에 서울이 점령당하자",
+                        "휴전 회담이 2년 동안 결렬되자",
+                        "인천 상륙 작전이 시작되자"
+                ],
+                "answer": 1,
+                "exp": "전쟁이 일어난 지 불과 3일 만에 서울이 점령당할 정도로 나라가 최대 위기에 직면하자 어린 학생들까지 전선에 투입하게 되었습니다."
+        },
+        {
+                "q": "[종군 기자 리포트] 어린 학생들의 활동 중 가장 유명한 전투가 벌어진 장소와, 그곳에서 국군의 지원을 받지 못한 채 북한군에 포위되어 싸운 학생들의 수는 얼마인가요?",
+                "options": [
+                        "인천 상륙 전투 / 500명",
+                        "서울 수복 전투 / 100명",
+                        "포항여중 전투 / 71명",
+                        "평양 탈환 전투 / 350명"
+                ],
+                "answer": 2,
+                "exp": "가장 유명한 전투는 포항에서 벌어진 '포항여중 전투'로, 71명의 학생들이 국군의 지원을 받지 못한 채 포위되어 싸웠습니다."
+        },
+        {
+                "q": "[종군 기자 리포트] 포항여중 전투에서 71명의 어린 학생들은 북한군과 몇 차례에 걸친 치열한 전투를 벌였으며, 그 결과는 어떠했나요?",
+                "options": [
+                        "한 차례 전투 끝에 전원 무사히 후퇴했다.",
+                        "두 차례 전투 끝에 북한군 탱크를 모두 빼앗았다.",
+                        "열 차례 전투 끝에 한 명도 다치지 않고 승리했다.",
+                        "네 차례에 걸친 전투에서 끝까지 저항했지만 결국 목숨을 잃거나 북한군에게 잡히고 말았다."
+                ],
+                "answer": 3,
+                "exp": "71명의 학생들은 네 차례에 걸친 치열한 전투에서 끝까지 저항했으나 결국 목숨을 잃거나 북한군에게 붙잡히고 말았습니다."
+        },
+        {
+                "q": "[종군 기자 리포트] 포항여중에서 어린 학생들이 북한군과 필사적으로 싸움을 벌이는 사이에 우리 국군이 해낼 수 있었던 중요한 군사적 성과는 무엇이었나요?",
+                "options": [
+                        "국군이 병력을 재정비하여 북한군을 몰아내고 포항을 탈환할 수 있었다.",
+                        "국군이 평양까지 단숨에 진격하여 전쟁을 끝낼 수 있었다.",
+                        "국군이 중국군과 평화 협정을 맺을 수 있었다.",
+                        "국군이 소련의 탱크 공장을 폭파할 수 있었다."
+                ],
+                "answer": 0,
+                "exp": "어린 학생들이 포항여중에서 북한군의 발을 묶고 싸워 준 덕분에, 그 사이 국군이 병력을 재정비하여 북한군을 몰아내고 포항을 탈환할 수 있었습니다."
+        },
+        {
+                "q": "[종군 기자 리포트] 6·25 전쟁 당시 참전한 학생들의 추정 인원 수와 각 학교별로 파악된 전사자 수가 바르게 연결된 것은 무엇인가요?",
+                "options": [
+                        "약 2,700명 참전 / 전사자 71명",
+                        "약 2만 7,700명 참전 / 전사자 1,394명",
+                        "약 10만 명 참전 / 전사자 500명",
+                        "약 500만 명 참전 / 전사자 10만 명"
+                ],
+                "answer": 1,
+                "exp": "정확한 인원은 확인되지 않지만 약 2만 7,700명이 참전한 것으로 보이며, 각 학교별로 파악된 전사자만 1,394명에 이릅니다."
+        },
+        {
+                "q": "[종군 기자 리포트] 본문 49쪽에서 각 학교별로 파악된 전사자 수(1,394명)보다 실제 전사자 수가 더 많을 것이라고 보는 이유는 무엇인가요?",
+                "options": [
+                        "전사자 명단을 일본으로 모두 가져갔기 때문에",
+                        "전쟁 중 학교 건물이 너무 많이 새로 지어졌기 때문에",
+                        "전체 참전 학생의 숫자조차 정확히 확인되지 않았기 때문에",
+                        "전사자 수에 초등학생만 포함시키고 중·고등학생은 뺐기 때문에"
+                ],
+                "answer": 2,
+                "exp": "전체 참전 학생의 숫자도 정확히 확인되지 않은 상황이기 때문에 실제 전사한 학생의 수는 파악된 1,394명보다 훨씬 더 많을 것으로 보고 있습니다."
+        },
+        {
+                "q": "[종군 기자 리포트] 각지에서 활동하던 어린 학생 부대가 해체된 날짜와, 이들이 진정한 전쟁의 영웅으로 불리는 까닭이 바르게 연결된 것은 무엇인가요?",
+                "options": [
+                        "1950년 9월 15일 / 최신식 무기로 훈련을 완벽히 받았기 때문에",
+                        "1953년 7월 27일 / 휴전 협정문에 직접 서명했기 때문에",
+                        "1950년 6월 28일 / 서울을 끝까지 지켜 냈기 때문에",
+                        "1951년 2월 28일 / 제대로 된 군사 훈련도 받지 못한 채 오로지 조국을 지키겠다는 애국심으로 전쟁터에 뛰어들었기 때문에"
+                ],
+                "answer": 3,
+                "exp": "1951년 2월 28일 학교로 돌아가라는 명령이 내려지며 해체되었고, 제대로 된 군사 훈련 없이도 오로지 애국심 하나로 조국을 지킨 진정한 영웅들입니다."
+        }
+];
+
+        // 2부: 단답형 주관식 10문제 데이터 (객관식과 중복 없음)
+        const saQuestions = [
+        {
+                "q": "6·25 전쟁이 시작된 지 3일 만에 서울이 북한군에 점령당하자, 이승만 정부가 남쪽으로 피란하여 임시 수도로 삼았던 도시는 어디인가요? (두 글자)",
+                "answers": [
+                        "부산"
+                ],
+                "displayAnswer": "부산",
+                "exp": "서울이 점령당하자 이승만 정부는 '부산'으로 피란하여 그곳을 임시 수도로 삼았습니다."
+        },
+        {
+                "q": "소련과 중국의 군사적 도움으로 군사력이 앞서 있던 북한군이 전쟁 발발 한 달 후까지 밀고 내려왔으며, 우리 국군이 “여기서 무너지면 남한 전체가 넘어간다”며 죽을 각오로 지키고 반격을 시작한 강(전선)의 이름은 무엇인가요? (세 글자)",
+                "answers": [
+                        "낙동강",
+                        "낙동강전선"
+                ],
+                "displayAnswer": "낙동강 (낙동강 전선)",
+                "exp": "국군과 유엔군은 '낙동강(낙동강 전선)'을 죽을 각오로 지켜 내고 이곳에서 반격을 시작했습니다."
+        },
+        {
+                "q": "6·25 전쟁 당시 16개국이 참여한 유엔군의 총사령관을 맡아 1950년 9월 15일 인천 상륙 작전을 지휘하며 전쟁의 판세를 역전시킨 미국의 장군은 누구인가요? (세 글자)",
+                "answers": [
+                        "맥아더",
+                        "맥아더장군"
+                ],
+                "displayAnswer": "맥아더",
+                "exp": "유엔군 총사령관을 맡아 인천 상륙 작전을 성공시킨 미국의 장군은 '맥아더' 장군입니다."
+        },
+        {
+                "q": "중국군의 대규모 참전으로 전세가 다시 바뀌면서 1951년 1월 4일 서울이 다시 북한군에게 점령당하고 국군과 유엔군이 남쪽으로 후퇴한 사건을 무엇이라고 부르나요?",
+                "answers": [
+                        "1·4후퇴",
+                        "14후퇴",
+                        "1.4후퇴",
+                        "일사후퇴"
+                ],
+                "displayAnswer": "1·4 후퇴",
+                "exp": "1951년 1월 4일 서울을 다시 내주고 남쪽으로 후퇴한 일을 '1·4 후퇴'라고 부릅니다."
+        },
+        {
+                "q": "1953년 7월 27일 유엔군 대표와 북한군 대표가 만나 6·25 전쟁을 중단하는 휴전 협정문에 서명한 장소의 이름은 무엇인가요? (세 글자)",
+                "answers": [
+                        "판문점"
+                ],
+                "displayAnswer": "판문점",
+                "exp": "1953년 7월 27일 '판문점'에서 유엔군 대표와 북한군 대표가 휴전 협정문에 서명했습니다."
+        },
+        {
+                "q": "6·25 전쟁 이후 대한민국 정부가 “공산주의를 절대 인정할 수 없습니다”라며 강력하고 철저하게 실시한, 공산주의에 반대하는 정책을 두 글자로 무엇이라고 하나요?",
+                "answers": [
+                        "반공",
+                        "반공정책"
+                ],
+                "displayAnswer": "반공 (반공 정책)",
+                "exp": "전쟁 이후 남한에서는 공산주의에 반대하는 '반공(반공 정책)'을 철저히 실시했습니다."
+        },
+        {
+                "q": "중국에서 장제스의 자유주의 세력과 오랫동안 대립하다가 승리하여 1949년 공산주의 국가인 중화 인민 공화국을 세운 지도자는 누구인가요? (네 글자)",
+                "answers": [
+                        "마오쩌둥"
+                ],
+                "displayAnswer": "마오쩌둥",
+                "exp": "공산주의 세력을 이끈 '마오쩌둥'이 승리하여 1949년 중화 인민 공화국을 세웠습니다."
+        },
+        {
+                "q": "6·25 전쟁이 일어나 조국이 위기에 처하자, 책과 연필 대신 무기를 들고 위험한 전쟁터로 뛰어든 어린 학생들(초등학생 포함)을 무엇이라고 부르나요? (다섯 글자)",
+                "answers": [
+                        "학도의용군",
+                        "학도병"
+                ],
+                "displayAnswer": "학도 의용군",
+                "exp": "조국을 구하기 위해 무기를 들고 전쟁터로 뛰어든 학생들을 '학도 의용군'이라고 합니다."
+        },
+        {
+                "q": "포항여중 전투에 참여한 중학교 3학년 학생으로, 꼭 살아서 돌아오겠다는 어머님과의 약속을 지키지 못하고 끝내 목숨을 잃은 학생의 이름은 누구인가요? (세 글자)",
+                "answers": [
+                        "이우근",
+                        "이우근학도병"
+                ],
+                "displayAnswer": "이우근",
+                "exp": "포항여중 전투에서 목숨을 잃은 중학교 3학년 '이우근' 학도병은 어머님께 편지를 남긴 일화로 널리 알려져 있습니다."
+        },
+        {
+                "q": "1951년 2월 28일 각지에서 활동하던 학생 부대에게 '학교로 돌아가라'며 내려져, 학생 부대가 해체되는 계기가 된 명령을 세 글자로 무엇이라고 하나요?",
+                "answers": [
+                        "복교령"
+                ],
+                "displayAnswer": "복교령",
+                "exp": "1951년 2월 28일 학교로 돌아가라는 '복교령'이 내려지면서 학도 의용군이 해체되었습니다."
+        }
+];
+
+        let firstUnansweredElement = null;
+
+        // 초기 렌더링
+        function renderQuiz() {
+            const mcContainer = document.getElementById("mcContainer");
+            const saContainer = document.getElementById("saContainer");
+
+            mcContainer.innerHTML = mcQuestions.map((item, idx) => {
+                const qNum = idx + 1;
+                const optionsHtml = item.options.map((opt, oIdx) => `
+                    <label class="option-label" id="mc_${idx}_label_${oIdx}">
+                        <input type="radio" name="mc_${idx}" value="${oIdx}" onchange="handleMcChange(${idx}, ${oIdx})">
+                        <span>${oIdx + 1}) ${opt}</span>
+                    </label>
+                `).join("");
+
+                return `
+                    <div class="question-card" id="qcard_mc_${idx}">
+                        <div class="q-header">
+                            <span class="q-num">${qNum}</span>
+                            <div class="q-title">${item.q}</div>
+                        </div>
+                        <div class="options-list">
+                            ${optionsHtml}
+                        </div>
+                        <div class="feedback-box" id="feedback_mc_${idx}"></div>
+                    </div>
+                `;
+            }).join("");
+
+            saContainer.innerHTML = saQuestions.map((item, idx) => {
+                const qNum = idx + 41;
+                return `
+                    <div class="question-card short-answer-card" id="qcard_sa_${idx}">
+                        <div class="q-header">
+                            <span class="q-num">${qNum}</span>
+                            <div class="q-title">${item.q}</div>
+                        </div>
+                        <div class="short-input-wrap">
+                            <input type="text" class="short-input" id="sa_input_${idx}" placeholder="정답을 입력하세요" oninput="handleSaInput(${idx})" autocomplete="off">
+                        </div>
+                        <div class="feedback-box" id="feedback_sa_${idx}"></div>
+                    </div>
+                `;
+            }).join("");
+
+            updateProgress();
+        }
+
+        function handleMcChange(qIdx, selectedIdx) {
+            const card = document.getElementById(`qcard_mc_${qIdx}`);
+            card.classList.remove("unanswered-warning");
+            for (let i = 0; i < 4; i++) {
+                const lbl = document.getElementById(`mc_${qIdx}_label_${i}`);
+                if (i === selectedIdx) {
+                    lbl.classList.add("selected");
+                } else {
+                    lbl.classList.remove("selected");
+                }
+            }
+            updateProgress();
+        }
+
+        function handleSaInput(sIdx) {
+            const card = document.getElementById(`qcard_sa_${sIdx}`);
+            const val = document.getElementById(`sa_input_${sIdx}`).value.trim();
+            if (val.length > 0) {
+                card.classList.remove("unanswered-warning");
+            }
+            updateProgress();
+        }
+
+        function updateProgress() {
+            let answeredCount = 0;
+
+            for (let i = 0; i < mcQuestions.length; i++) {
+                const checked = document.querySelector(`input[name="mc_${i}"]:checked`);
+                if (checked) answeredCount++;
+            }
+
+            for (let i = 0; i < saQuestions.length; i++) {
+                const val = document.getElementById(`sa_input_${i}`).value.trim();
+                if (val.length > 0) answeredCount++;
+            }
+
+            const total = mcQuestions.length + saQuestions.length;
+            const percent = Math.round((answeredCount / total) * 100);
+
+            document.getElementById("progressText").textContent = `진행률: ${answeredCount} / ${total} (${percent}%)`;
+            document.getElementById("progressFill").style.width = `${percent}%`;
+        }
+
+        // 문자열 정규화 (공백 및 특수기호 제거)
+        function normalizeAnswer(str) {
+            return str.replace(/\s+/g, "").replace(/[<>《》"'「」『』()·.]/g, "").toLowerCase();
+        }
+
+        // 채점 함수
+        function gradeQuiz() {
+            let unansweredNumbers = [];
+            firstUnansweredElement = null;
+
+            // 모든 경고 테두리 초기화
+            document.querySelectorAll(".question-card").forEach(el => el.classList.remove("unanswered-warning"));
+
+            // 1. 객관식 미응답 확인
+            for (let i = 0; i < mcQuestions.length; i++) {
+                const checked = document.querySelector(`input[name="mc_${i}"]:checked`);
+                if (!checked) {
+                    unansweredNumbers.push(i + 1);
+                    const card = document.getElementById(`qcard_mc_${i}`);
+                    card.classList.add("unanswered-warning");
+                    if (!firstUnansweredElement) firstUnansweredElement = card;
+                }
+            }
+
+            // 2. 단답형 주관식 미응답 확인
+            for (let i = 0; i < saQuestions.length; i++) {
+                const val = document.getElementById(`sa_input_${i}`).value.trim();
+                if (val === "") {
+                    unansweredNumbers.push(i + 41);
+                    const card = document.getElementById(`qcard_sa_${i}`);
+                    card.classList.add("unanswered-warning");
+                    if (!firstUnansweredElement) firstUnansweredElement = card;
+                }
+            }
+
+            // 안 푼 문제가 하나라도 있으면 채점하지 않고 경고 메시지 표시
+            if (unansweredNumbers.length > 0) {
+                const previewList = unansweredNumbers.slice(0, 10).join(", ") + (unansweredNumbers.length > 10 ? ` 외 ${unansweredNumbers.length - 10}문항` : "번");
+                document.getElementById("modalMessage").innerHTML = `
+                    아직 풀지 않은 문제가 <strong>${unansweredNumbers.length}개</strong> 있습니다.<br>
+                    모든 문제를 다 풀어야 채점할 수 있습니다!<br>
+                    <span style="display:inline-block; margin-top:8px; font-size:0.86rem; color:#b45309; background:#fef3c7; padding:4px 10px; border-radius:6px;">
+                        미완료 문항: ${previewList}
+                    </span>
+                `;
+                document.getElementById("warningModal").style.display = "flex";
+                return;
+            }
+
+            // 모든 문제를 다 푼 경우 채점 진행
+            let mcCorrect = 0;
+            let saCorrect = 0;
+
+            // 객관식 채점
+            mcQuestions.forEach((item, idx) => {
+                const checked = document.querySelector(`input[name="mc_${idx}"]:checked`);
+                const userChoice = parseInt(checked.value, 10);
+                const isCorrect = (userChoice === item.answer);
+                if (isCorrect) mcCorrect++;
+
+                const card = document.getElementById(`qcard_mc_${idx}`);
+                card.classList.remove("correct", "incorrect");
+                card.classList.add(isCorrect ? "correct" : "incorrect");
+
+                for (let oIdx = 0; oIdx < 4; oIdx++) {
+                    const lbl = document.getElementById(`mc_${idx}_label_${oIdx}`);
+                    const radio = lbl.querySelector("input");
+                    radio.disabled = true;
+                    lbl.classList.remove("correct-option", "wrong-option");
+                    if (oIdx === item.answer) {
+                        lbl.classList.add("correct-option");
+                    } else if (oIdx === userChoice && !isCorrect) {
+                        lbl.classList.add("wrong-option");
+                    }
+                }
+
+                const fb = document.getElementById(`feedback_mc_${idx}`);
+                fb.style.display = "block";
+                fb.innerHTML = `
+                    <div class="feedback-status ${isCorrect ? 'pass' : 'fail'}">
+                        ${isCorrect ? '⭕ 정답입니다! (+2점)' : `❌ 오답입니다. (정답: ${item.answer + 1}번 ${item.options[item.answer]})`}
+                    </div>
+                    <div>💡 ${item.exp}</div>
+                `;
+            });
+
+            // 단답형 주관식 채점 (정답 반드시 표시)
+            saQuestions.forEach((item, idx) => {
+                const inputEl = document.getElementById(`sa_input_${idx}`);
+                const userRaw = inputEl.value.trim();
+                const userNorm = normalizeAnswer(userRaw);
+                const acceptedNorms = item.answers.map(a => normalizeAnswer(a));
+                const isCorrect = acceptedNorms.includes(userNorm);
+                if (isCorrect) saCorrect++;
+
+                inputEl.disabled = true;
+
+                const card = document.getElementById(`qcard_sa_${idx}`);
+                card.classList.remove("correct", "incorrect");
+                card.classList.add(isCorrect ? "correct" : "incorrect");
+
+                const fb = document.getElementById(`feedback_sa_${idx}`);
+                fb.style.display = "block";
+                fb.innerHTML = `
+                    <div class="feedback-status ${isCorrect ? 'pass' : 'fail'}">
+                        ${isCorrect ? '⭕ 정답입니다! (+2점)' : `❌ 오답입니다. (입력한 답: ${userRaw})`}
+                    </div>
+                    <div style="margin: 6px 0;">
+                        <span class="short-answer-reveal">정답: ${item.displayAnswer}</span>
+                    </div>
+                    <div>💡 ${item.exp}</div>
+                `;
+            });
+
+            const totalCorrect = mcCorrect + saCorrect;
+            const totalScore = totalCorrect * 2; // 50문항 * 2점 = 100점 만점
+
+            document.getElementById("finalScore").textContent = totalScore;
+            document.getElementById("totalCorrectStat").textContent = `${totalCorrect} / 50문제`;
+            document.getElementById("mcCorrectStat").textContent = `${mcCorrect} / 40문제`;
+            document.getElementById("saCorrectStat").textContent = `${saCorrect} / 10문제`;
+
+            let msg = "";
+            if (totalScore === 100) {
+                msg = "완벽합니다! 『한국사 뛰어넘기 6』 3장 '6·25 전쟁의 아픔을 겪다' 내용을 모두 정확히 이해하셨네요! 🎉";
+            } else if (totalScore >= 80) {
+                msg = "훌륭해요! 6·25 전쟁의 전개 과정과 피해, 전후 복구 및 학도 의용군의 활약을 잘 이해하고 있습니다. 틀린 문제만 가볍게 복습해 보세요! 👍";
+            } else if (totalScore >= 60) {
+                msg = "잘했어요! 아래 표시된 정답과 해설을 읽으며 헷갈렸던 개념을 다시 정리해 보세요. 😊";
+            } else {
+                msg = "끝까지 50문제를 모두 풀어낸 점이 멋집니다! 해설을 꼼꼼히 확인하고 한 번 더 도전해 보세요! 💪";
+            }
+            document.getElementById("resultSubtext").textContent = msg;
+
+            const resultCard = document.getElementById("resultCard");
+            resultCard.style.display = "block";
+            document.getElementById("submitBtn").style.display = "none";
+            document.getElementById("resetBtn").style.display = "block";
+
+            resultCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        function closeModal() {
+            document.getElementById("warningModal").style.display = "none";
+            if (firstUnansweredElement) {
+                firstUnansweredElement.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+        }
+
+        function resetQuiz() {
+            document.getElementById("resultCard").style.display = "none";
+            document.getElementById("submitBtn").style.display = "block";
+            document.getElementById("resetBtn").style.display = "none";
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        window.addEventListener("DOMContentLoaded", renderQuiz);
+    </script>
+</body>
+</html>
